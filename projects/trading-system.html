@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시퀀스 레이블러 및 금융 거래 전략 시스템 개발 | 윤세영</title>
+  <meta name="description" content="레이블 지표 기반 거래 전략 작성·백테스트 시스템, 외부 데이터 적용으로 평균 수익률 7%p 향상">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projects">← Career Project</a>
+    <p class="eyebrow">Career Project</p>
+    <h1>시퀀스 레이블러 및 금융 거래 전략 시스템 개발</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2020.12 ~ 2021.09 (10개월)</dd></div>
+      <div><dt>수행 기관</dt><dd>데이터스튜디오</dd></div>
+      <div><dt>담당 역할</dt><dd>주가 데이터 분석, GUI 개발, HTS 리서치, 수익률 검증</dd></div>
+      <div><dt>핵심 성과</dt><dd>평균 수익률 7%p 향상</dd></div>
+    </dl>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#features">1. 주요 기능</a></div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <div class="two">
+    <div>
+      <h3>1) 추진 배경 및 목적</h3>
+      <ul class="list">
+        <li>개인투자자 증가로 알고리즘 매매 방식인 시스템 트레이딩 수요 증가</li>
+        <li>기존 HTS의 거래 전략 조건식은 작성 난이도가 높음</li>
+        <li>기술적 지표는 많이 쓰이지만, 주가 증가율·하락률에 따른 매매 지점을 레이블링한 정보는 활용 사례가 부족</li>
+      </ul>
+      <h3>2) 성과</h3>
+      <ul class="list">
+        <li>Python 기반 거래 전략 조건식으로 자유도가 높고 쉬운 매매 주문 생성 지원</li>
+        <li>기술적 지표와 레이블 지표를 함께 지원해 수익률 향상 제고</li>
+        <li>기존 전략에 환율 외부 데이터를 적용해 시가총액 상위 10개 종목의 평균 수익률 <strong>7%p 증가</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3>3) 사용 기술</h3>
+      <dl class="stack">
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Crawling</dt><dd>FinanceDataReader, BeautifulSoup</dd></div>
+        <div><dt>Data Preprocessing</dt><dd>Numpy, Pandas</dd></div>
+        <div><dt>Modeling</dt><dd>Scikit-learn</dd></div>
+        <div><dt>GUI Framework</dt><dd>PySide2</dd></div>
+        <div><dt>Visualization</dt><dd>Plotly</dd></div>
+      </dl>
+      <h3>4) 관련 자료</h3>
+      <div class="btn-row">
+        <a class="btn" href="https://www.youtube.com/watch?v=ceHtdcQgG68" target="_blank" rel="noopener">▶ 시스템 발표 영상</a>
+        <a class="btn" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10582854" target="_blank" rel="noopener">📄 한국정보과학회 논문</a>
+      </div>
+    </div>
+  </div>
+
+  <h3>5) 메뉴 구성</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>메뉴</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td>종목차트</td><td>주가 종목 다운로드 및 차트 시각화</td></tr>
+      <tr><td>자료정제</td><td>주가 데이터와 외부 데이터 표시 및 병합</td></tr>
+      <tr><td>거래전략</td><td>사용자 거래 전략 조건식 작성 및 주문파일 생성</td></tr>
+      <tr><td>기본 백테스트</td><td>거래 전략 주문 파일의 매매 횟수, 손익률, 수익률 제공</td></tr>
+      <tr><td>레이블 백테스트</td><td>레이블 지표와 주문 파일의 매매 지점 차트 시각화</td></tr>
+      <tr><td>종합차트</td><td>주가 데이터와 외부 데이터 합성/병렬 차트 시각화</td></tr>
+      <tr><td>종목찾기</td><td>사용자 거래 전략 다종목 백테스트 결과 비교</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="features">
+  <h2><span class="num">01</span>주요 기능</h2>
+
+  <h3>1) 종목차트</h3>
+  <ul class="list">
+    <li>종목 다운로드를 눌러 원하는 종목 선택</li>
+    <li>기술적 지표 11개, 레이블 지표 14개 지원 (레이블 지표: 데이터 증감률에 따른 고점·저점을 표시한 지표)</li>
+    <li>지표 특성에 따라 세부 파라미터 옵션 부여 가능</li>
+    <li>지표를 추가할 때마다 차트 시각화와 함께 지표 데이터도 다운로드 가능</li>
+  </ul>
+  <div class="gallery" style="margin-top:18px;grid-template-columns:2fr 1fr">
+    <figure><img src="../assets/img/trading-chart-1.png" alt="종목차트 메뉴: 주가 캔들 차트와 지표" loading="lazy"></figure>
+    <figure><img src="../assets/img/trading-chart-2.png" alt="종목차트 메뉴: 지표 파라미터 설정 창" loading="lazy"></figure>
+  </div>
+
+  <h3>2) 자료정제</h3>
+  <ul class="list">
+    <li>내부 파일에는 종목차트에서 생성한 주가 파일, 외부 파일에는 환율·금리·채권 수익률 등 주가에 영향을 줄 수 있는 데이터를 입력</li>
+    <li>조인 컬럼, 조인 옵션, 공백 데이터 옵션을 지정해 파일 병합</li>
+    <li>기술·레이블 지표만 쓴 전략보다 달러 환율을 함께 적용했을 때, 2021년 상반기 시가총액 상위 10개 종목의 평균 수익률 <strong>7%p 증가</strong></li>
+    <li>좋은 전략도 외부 요인에 따라 주가가 변할 수 있다는 생각에서 제안한 기능</li>
+  </ul>
+  <div class="gallery" style="margin-top:18px">
+    <figure><img src="../assets/img/data-merge-1.png" alt="자료정제 메뉴: 내부·외부 파일 입력 화면" loading="lazy"></figure>
+    <figure><img src="../assets/img/data-merge-2.png" alt="자료정제 메뉴: 병합 결과 화면" loading="lazy"></figure>
+  </div>
+
+  <h3>3) 거래전략</h3>
+  <div class="two">
+    <div>
+      <ul class="list">
+        <li>적용 종목에 종목차트에서 만든 주가·지표 데이터 입력, 운용 기간 입력</li>
+        <li>지표 표시로 입력했던 모든 기술적·레이블 지표 확인</li>
+        <li>지표 선언식과 거래 전략 편집기에 조건식 입력</li>
+        <li>전략 조건식 검증으로 정합성 확인 후, 주문 생성으로 주문 로그 파일 생성</li>
+      </ul>
+      <h3>조건식 예시 (Python 형태)</h3>
+      <pre class="code"><span class="k">if</span> 35 &lt; <span class="s">'rsi_14'</span> &lt;= 45 <span class="k">and</span> <span class="s">'close'</span> &lt;= <span class="s">'lbb_20_2_2'</span>:
+    buy(stock=0.1)
+<span class="k">if</span> crossUp(<span class="s">'close'</span>, <span class="s">'ubb_20_2_2'</span>) <span class="k">and</span> <span class="s">'close'</span> &lt; <span class="s">'open'</span>:
+    sell(stock=<span class="s">'all'</span>)</pre>
+      <ul class="list">
+        <li>1행: RSI(14)가 35 초과 45 이하이고, 종가가 볼린저밴드(기간 20, 표준편차 2) 하단 이하이면 보유 주식의 10% 매수</li>
+        <li>2행: 종가가 볼린저밴드 상단을 돌파(crossUp)하고 종가가 시가 미만이면 전량 매도</li>
+      </ul>
+    </div>
+    <figure><img src="../assets/img/strategy-editor.png" alt="거래전략 메뉴: 지표 선언식과 전략 편집기 화면" loading="lazy"></figure>
+  </div>
+
+  <h3>4) 기본 백테스트</h3>
+  <ul class="list">
+    <li>주문파일에 거래전략 메뉴에서 생성한 주문파일 입력</li>
+    <li>운용금액, 백테스트 옵션, 기간 옵션 설정 후 실행</li>
+    <li>통계자료표: 운용 기간 내 매수·매도 횟수, 최저/최고/최종 수익률</li>
+    <li>기본 수익률: 기간별 수익률 / 자산 흐름: 운용금액의 보유 현황</li>
+  </ul>
+  <div class="gallery" style="margin-top:18px">
+    <figure><img src="../assets/img/backtest-1.png" alt="기본 백테스트: 통계자료표와 수익률 화면" loading="lazy"></figure>
+    <figure><img src="../assets/img/backtest-2.png" alt="기본 백테스트: 자산 흐름 차트" loading="lazy"></figure>
+  </div>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="store-analytics-platform.html"><small>← 이전</small>식음료 프랜차이즈 마케팅 플래닝 플랫폼</a>
+    <a class="next" href="realestate-news.html"><small>다음 →</small>부동산 뉴스 토픽·감성 트렌드 분석</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

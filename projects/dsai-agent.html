@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>본사 AI Agent 솔루션(DSAI) 설계 및 개발 | 윤세영</title>
+  <meta name="description" content="4-Layer Multi-Agent 아키텍처, Vector·Graph RAG 기반 SCM Agent 개발">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projects">← Career Project</a>
+    <p class="eyebrow">Career Project</p>
+    <h1>본사 AI Agent 솔루션(DSAI) 설계 및 개발</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2026.01 ~ 2026.05 (5개월)</dd></div>
+      <div><dt>수행 기관</dt><dd>디에스이트레이드</dd></div>
+      <div><dt>담당 역할</dt><dd>Multi-Agent 아키텍처 설계, LLM 서빙, RAG Agent 개발</dd></div>
+      <div><dt>핵심 성과</dt><dd>4-Layer 구조 · Vector/Graph RAG Agent</dd></div>
+    </dl>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a></div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <h3>1) 추진 배경 및 목적</h3>
+  <ul class="list">
+    <li>기존 SCM 솔루션의 데이터 활용과 분석 편의성을 높이기 위한 자연어 기반 AI Agent 솔루션 개발</li>
+    <li>다양한 업무 도메인에 적용할 수 있는 확장형 AI Agent 아키텍처와 공통 기술 기반 확보</li>
+    <li>Vector·Graph DB 기반 SCM 전문 지식 검색과 데이터 분석으로 공급망 관리 의사결정 지원</li>
+  </ul>
+
+  <h3>2) 주요 Agent</h3>
+  <div class="three">
+    <div class="feat"><h4>Text2SQL Agent</h4><p>자연어 질의 기반 SQL 생성·검증 및 인사이트 제공</p></div>
+    <div class="feat"><h4>CPIM-Chat Agent</h4><p>Vector RAG 기반 SCM 전문 지식 멀티턴 질의응답</p></div>
+    <div class="feat"><h4>SCM Part Planner Agent</h4><p>Graph RAG 기반 수요·재고·구매·자재소요계획 분석</p></div>
+  </div>
+
+  <h3>3) 사용 기술</h3>
+  <dl class="stack">
+    <div><dt>Language</dt><dd>Python, SQL, Cypher</dd></div>
+    <div><dt>LLM Serving</dt><dd>Ollama, vLLM</dd></div>
+    <div><dt>Agent Framework</dt><dd>LangGraph</dd></div>
+    <div><dt>Database</dt><dd>PostgreSQL, MS SQL Server</dd></div>
+    <div><dt>Vector &amp; Graph DB</dt><dd>pgvector, Apache AGE</dd></div>
+    <div><dt>Evaluation</dt><dd>RAGAS, EX(Execution Accuracy), EM(Exact Match)</dd></div>
+    <div><dt>Infrastructure</dt><dd>Docker</dd></div>
+    <div><dt>Methodology</dt><dd>Multi-Agent, Vector RAG, Graph RAG, Ontology, HITL, Multi-Turn</dd></div>
+  </dl>
+</section>
+
+<section id="work">
+  <h2><span class="num">01</span>담당 업무 및 성과</h2>
+  <h3>1) 핵심 성과</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">4-Layer</div><div class="l">확장형 Multi-Agent 아키텍처</div><div class="s">공통·SCM 특화 Agent 재사용성 확보</div></div>
+    <div class="kpi"><div class="v">3종</div><div class="l">주요 Agent 개발</div><div class="s">Vector·Graph DB 기반 지식 검색 + 자연어 데이터 분석</div></div>
+  </div>
+
+  <h3>2) 담당 업무</h3>
+  <ul class="list">
+    <li>4-Layer 기반 확장형 Multi-Agent 아키텍처 설계와 공통 기능 모듈화로 공통·SCM 특화 Agent 재사용성 확보</li>
+    <li>Ollama·vLLM 기반 자체 LLM 모델 서빙 환경 구축, 모델별 추론 성능 비교와 호출 파라미터 최적화</li>
+    <li>pgvector 기반으로 SCM 테이블·컬럼 메타데이터, 업무 용어, SQL 예제, CPIM 전문 지식을 구조화·임베딩하고 의미적 유사도 기반 검색 체계 구축</li>
+    <li>Apache AGE 기반 Concept·Entity·Event·Planning Stage 간 관계를 정의해 SCM 온톨로지와 자재·부품 공급망 지식 그래프 구축</li>
+  </ul>
+
+  <div class="two" style="margin-top:28px">
+    <div class="feat"><h4>Text2SQL Agent</h4><ul>
+      <li>LangGraph 기반 Question Intent·SQL·Insight Agent로 구성된 Multi-Agent 아키텍처</li>
+      <li>사용자 질의 의도 분류, HITL 기반 모호성 해소</li>
+      <li>메타데이터 Hybrid 검색(Dense, Sparse, RRF, Reranker) 기반 SQL 생성·Guardrail 검증</li>
+      <li>실행 결과 기반 인사이트 생성</li></ul></div>
+    <div class="feat"><h4>CPIM-Chat Agent</h4><ul>
+      <li>Vector RAG 기반 SCM 전문 지식 질의응답</li>
+      <li>PostgreSQL 기반 대화 이력 저장, 최근 5개 대화 이력을 활용한 맥락 유지</li>
+      <li>멀티턴 질의응답</li></ul></div>
+    <div class="feat"><h4>SCM Part Planner Agent</h4><ul>
+      <li>사용자 질의와 SCM Concept·Entity 간 의미적 매핑</li>
+      <li>Graph RAG 기반 공급망 업무 관계 탐색</li>
+      <li>RDB 메타데이터 연계로 수요·재고·구매·자재소요계획 데이터 분석</li></ul></div>
+    <div class="feat"><h4>성능 평가 및 고도화</h4><ul>
+      <li>RAGAS 기반 답변 품질 평가</li>
+      <li>EX·EM 기반 Text2SQL 성능 검증</li>
+      <li>노드별 실패 원인 분석으로 검색·프롬프트·Agent 워크플로우 고도화</li></ul></div>
+  </div>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="market-intelligence.html"><small>← 이전</small>반도체 시장 Market Intelligence</a>
+    <a class="next" href="demand-forecast.html"><small>다음 →</small>글로벌 전자기업 AI 수요예측</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

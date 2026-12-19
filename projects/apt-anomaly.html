@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울시 아파트 매매 거래량 이상탐지 | 윤세영</title>
+  <meta name="description" content="Anomaly Score 라벨 설계와 예측 기반 이상탐지, 구별 동적 임계값(VATU) — 석사 학위논문">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#research">← Research Project</a>
+    <p class="eyebrow">Research Project · 석사 학위논문</p>
+    <h1>서울시 아파트 매매 거래량 이상탐지</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2024.12 ~ 2025.06 (7개월)</dd></div>
+      <div><dt>수행 기관</dt><dd>서강대학교 AI·SW대학원 (개인 연구)</dd></div>
+      <div><dt>담당 역할</dt><dd>데이터 수집, 라벨 설계, 딥러닝 모델링·평가 전 과정</dd></div>
+      <div><dt>핵심 성과</dt><dd>Autoformer F1 0.6405 · LSTM F1 +8.5%</dd></div>
+    </dl>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#data">1. 데이터 구축 및 라벨 설계</a><a href="#model">2. 예측 기반 이상탐지 모델</a><a href="#result">3. 이상탐지 결과</a></div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <h3>1) 추진 배경 및 목적</h3>
+  <ul class="list">
+    <li>2020 ~ 2024년 상반기 부동산 거래 교란 신고 6,274건 중 집값 담합이 3,233건(51.5%)으로 절반 이상</li>
+    <li>이상거래 지표(계약 해제 · 미등기)는 사후 신고 기반이라 최대 30~60일 늦게 드러나고, 기존 탐지는 고가 거래 중심의 정적 임계치</li>
+    <li>구 × 일 단위 이상거래 정답 라벨이 없어 탐지 모델을 정량 평가할 기준이 부재</li>
+  </ul>
+  <div class="two" style="margin-top:28px">
+    <div class="chart" data-type="col" data-title="2) 부동산 거래 교란 · 집값 담합 신고 (건)">
+      <script type="application/json">{"labels":["2020","2021","2022","2023","2024 상반기"],"series":[{"name":"부동산 거래 교란 신고","color":"#bfd7ff","values":[2221,1574,536,998,945]},{"name":"집값 담합 신고","color":"#006fff","values":[1418,674,87,491,563]}],"fmt":"int"}</script>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3) 사용 기술</h3>
+      <dl class="stack">
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Data Processing</dt><dd>pandas, NumPy, scikit-learn</dd></div>
+        <div><dt>Modeling</dt><dd>PyTorch (LSTM, Transformer, Informer, Autoformer)</dd></div>
+        <div><dt>Statistics</dt><dd>SciPy (Z-Test, Spearman)</dd></div>
+        <div><dt>Environment</dt><dd>Google Colab (GPU)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="num">01</span>데이터 구축 및 라벨 설계</h2>
+  <h3>1) 데이터 구축</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">국토부 실거래가 수집</div><div class="d">4개 주택유형 × 매매 · 전월세<br><b>1,887,137건</b></div></div>
+    <div class="step"><div class="t">정제 · 플래그 생성</div><div class="d">신고가 · 계약 해지 · 직거래 여부</div></div>
+    <div class="step"><div class="t">구 × 일 패널 집계</div><div class="d">25개 구 × 1,157일<br>= <b>28,925행</b></div></div>
+    <div class="step"><div class="t">모델 입력 구성</div><div class="d">변수 48개 · 월 단위 7:1:2 분할</div></div>
+  </div>
+  <p class="note">※ 수집 기간 2021.11 ~ 2024.12: 계약 해제일(2021.02) · 거래유형(2021.11) 공개 시점 기준 | 학습에는 의심일을 제거한 정상 거래만 사용 (Train 20,550 → 19,371행)</p>
+
+  <h3>2) Anomaly Score 라벨 설계</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">Domain Score</div><div class="d">구별 Spearman |ρ| 정규화 가중합<br>· PODI 신고가 거래 비중 (평균 가중치 0.418)<br>· TCI 계약 해지 비중 (0.350)<br>· DTI 개인 직거래 비중 (0.232)</div></div>
+    <div class="step"><div class="t">+ AVDI</div><div class="d">거래량 증감률<br>|당일 − 직전 30일 평균| / 평균</div></div>
+    <div class="step"><div class="t">= Anomaly Score</div><div class="d">도메인 지표와 거래량 변화를 결합한 점수</div></div>
+    <div class="step"><div class="t">의심일 라벨</div><div class="d">직전 30일 μ + 2σ 초과<br>전체 의심일 비중 <b>5.573%</b> (구별 4.5 ~ 6.7%)</div></div>
+  </div>
+  <p class="note">직전 30일을 기준으로 한 이유: 거래 신고 기한이 30일이라 거래량 변화가 최대 한 달 늦게 반영되기 때문입니다.</p>
+
+  <div class="chart" data-type="col" data-title="3) 행정구별 의심일 비중 (%)" style="margin-top:24px">
+    <script type="application/json">{"labels":["광진구","강북구","구로구","금천구","동대문구","종로구","양천구","성동구","서대문구","중랑구","중구","은평구","마포구","동작구","성북구","관악구","도봉구","송파구","용산구","강서구","강남구","강동구","서초구","영등포구","노원구"],"series":[{"name":"의심일 비중","color":"#bfd7ff","values":[6.7,6.3,6.1,6.1,6.1,6.1,6.0,6.0,5.9,5.7,5.6,5.6,5.6,5.5,5.5,5.4,5.4,5.4,5.2,5.2,5.2,4.9,4.8,4.6,4.5]}],"fmt":"dec1","unit":"%","min":4,"note":"세로축은 4%부터 표시 · 막대에 마우스를 올리면 값이 보입니다."}</script>
+  </div>
+</section>
+
+<section id="model">
+  <h2><span class="num">02</span>예측 기반 이상탐지 모델</h2>
+  <h3>1) 모델 구조 · 신고 지표 없이 거래 변수만으로 다음 날 거래량 예측</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">입력 시퀀스</div><div class="d">직전 30일 × 변수 48개</div></div>
+    <div class="step"><div class="t">지역 Embedding</div><div class="d">25개 구 · 64차원</div></div>
+    <div class="step"><div class="t">예측 모델 4종</div><div class="d">LSTM · Transformer · Informer · Autoformer</div></div>
+    <div class="step"><div class="t">Softplus 출력</div><div class="d">다음 날 거래량 (≥ 0)</div></div>
+    <div class="step"><div class="t">예측 오차</div><div class="d">|실제 − 예측|</div></div>
+  </div>
+  <p class="note">학습: 정상 거래만 사용 · MSE Loss · AdamW (lr 1e-4) · batch 64 · 50 epoch | Transformer 계열: label length 10 · d_model 64 · head 4 · 인코더·디코더 각 2층</p>
+
+  <h3>2) 구별 동적 임계값 · VATU (Adaptive Threshold)</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">① Baseline 설정 (zw1)</div><div class="d">초기 30일 오차 → Threshold = μ + kσ</div></div>
+    <div class="step"><div class="t">② Sliding Window (zw2)</div><div class="d">다음 window 구간의 오차 수집</div></div>
+    <div class="step"><div class="t">③ Drift 검정</div><div class="d">zw1 vs zw2 평균 Z-Test (α = 0.05)<br>Drift 없음 → 다음 window로 반복</div></div>
+    <div class="step"><div class="t">④ Baseline 갱신</div><div class="d">Drift 감지 시 zw2를 새 기준 구간으로 → Threshold 재설정</div></div>
+    <div class="step"><div class="t">⑤ 이상 판정</div><div class="d">현재 오차 &gt; Threshold → 이상 의심일</div></div>
+  </div>
+
+  <h3>3) 임계값 파라미터 탐색</h3>
+  <p>k 1.0 ~ 3.0 (0.1 간격) × window 1 ~ 30 조합 중 모델별 F1이 최대인 조합을 선택했습니다 (초기값 k = 2, window = 30).</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>모델</th><th class="num">k</th><th class="num">window</th><th class="num">F1</th><th class="num">개선율</th></tr></thead>
+    <tbody>
+      <tr><td>LSTM</td><td class="num">2.5</td><td class="num">14</td><td class="num">0.6355</td><td class="num"><strong>+8.5%</strong></td></tr>
+      <tr><td>Transformer</td><td class="num">2.3</td><td class="num">18</td><td class="num">0.6299</td><td class="num">+5.4%</td></tr>
+      <tr><td>Informer</td><td class="num">2.5</td><td class="num">14</td><td class="num">0.6288</td><td class="num">+6.1%</td></tr>
+      <tr class="hl"><td>Autoformer</td><td class="num">1.9</td><td class="num">25</td><td class="num"><strong>0.6405</strong></td><td class="num">+3.0%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">개선율: 초기 임계값(k = 2, window = 30) 대비 F1 상대 개선</p>
+</section>
+
+<section id="result">
+  <h2><span class="num">03</span>이상탐지 결과</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">0.6405</div><div class="l">최고 F1 · Autoformer</div><div class="s">k = 1.9, window = 25</div></div>
+    <div class="kpi"><div class="v">+8.5%</div><div class="l">LSTM F1 개선</div><div class="s">0.5858 → 0.6355</div></div>
+    <div class="kpi"><div class="v">5.57%</div><div class="l">의심일 비중</div><div class="s">구별 4.5 ~ 6.7%</div></div>
+  </div>
+
+  <div class="two" style="margin-top:24px">
+    <div class="chart" data-type="col" data-title="F1-Score · 초기 임계값 vs 파라미터 탐색 후">
+      <script type="application/json">{"labels":["LSTM","Transformer","Informer","Autoformer"],"series":[{"name":"초기 (k=2, window=30)","color":"#bfd7ff","values":[0.5858,0.5976,0.5926,0.6219]},{"name":"탐색 후","color":"#006fff","values":[0.6355,0.6299,0.6288,0.6405]}],"fmt":"dec4","min":0.5,"max":0.6405,"note":"세로축은 0.5부터 표시"}</script>
+    </div>
+    <div class="chart" data-type="hbar" data-title="거래량 예측 오차 (Val RMSE, 낮을수록 좋음)">
+      <script type="application/json">{"labels":["Transformer","LSTM","Informer","Autoformer"],"series":[{"name":"Val RMSE","color":"#bfd7ff","values":[0.3651,0.3691,0.4011,0.4649]}],"fmt":"dec4","highlight":0}</script>
+    </div>
+  </div>
+
+  <h3>핵심 결과</h3>
+  <ul class="list">
+    <li>예측 오차는 Transformer가 가장 낮지만(RMSE 0.3651), F1은 Autoformer가 가장 높음 → <strong>예측 정확도와 탐지 성능은 별개로 평가해야 함</strong></li>
+    <li>임계값 탐색 후 4개 모델 모두 F1 상승, 특히 Recall 개선 (Autoformer 0.62 → 0.70)</li>
+    <li>탐지일은 정상일 대비 Anomaly Score 3.1배, 거래량 증감률 3.8배, 계약 해지 비중 2배 → 도메인 지표와 일관된 탐지</li>
+    <li>활용: 사후 신고 이전에 구 단위 이상 의심일을 사전 모니터링</li>
+  </ul>
+  <p class="note">※ 성능 수치는 Anomaly Score 라벨 기준. 의심일 비중이 약 5%라 Accuracy(0.96~0.97)는 지표로 사용하지 않았습니다.</p>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="realestate-news.html"><small>← 이전</small>부동산 뉴스 토픽·감성 트렌드 분석</a>
+    <a class="next" href="../index.html#contact"><small>마지막 →</small>Contact</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

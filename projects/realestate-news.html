@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울 권역별 부동산 뉴스 토픽·감성 트렌드 분석 | 윤세영</title>
+  <meta name="description" content="KoBART 요약, BERTopic, GPT-4o 감성 라벨링, Granger 검정으로 본 부동산 뉴스와 거래량의 관계 (1저자 논문)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#research">← Research Project</a>
+    <p class="eyebrow">Research Project · 1저자 논문</p>
+    <h1>서울 권역별 부동산 뉴스 토픽·감성 트렌드 분석</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2024.10 ~ 2026.03</dd></div>
+      <div><dt>수행 기관</dt><dd>서강대학교 정보통신대학원</dd></div>
+      <div><dt>담당 역할</dt><dd>뉴스 수집·정제, 요약·토픽·감성 분석, 시계열 검정, 논문 집필</dd></div>
+      <div><dt>핵심 성과</dt><dd>감성 라벨 99.5% · 단기 연동 7% → 27%</dd></div>
+    </dl>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#pipeline">1. 분석 파이프라인</a><a href="#result">2. 토픽 · 감성 분석 결과</a><a href="#test">3. 시계열 검정 및 인사이트</a></div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <h3>1) 추진 배경 및 목적</h3>
+  <ul class="list">
+    <li>선행연구는 아파트 가격 위주이거나 서울을 단일 시장으로 다뤄, 주택 유형·권역별 이질성을 반영하지 못함</li>
+    <li>뉴스 활용 연구도 LDA·감성사전 수준이며, 부동산 뉴스용 감성 라벨 데이터셋이 없음</li>
+    <li>비정형 뉴스 여론이 주택 유형·권역별 거래량과 어떤 시차로 연결되는지 정량 분석할 체계 필요</li>
+  </ul>
+  <div class="two" style="margin-top:32px">
+    <div>
+      <h3>2) 분석 데이터</h3>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>데이터</th><th>규모</th></tr></thead>
+        <tbody>
+          <tr><td>부동산 뉴스 (25개 구)</td><td>21,996건 → 정제 17,075건</td></tr>
+          <tr><td>주택 거래량 (KB부동산)</td><td>195만 건 (2010.06 ~ 2024.09)</td></tr>
+          <tr><td>분석 단위</td><td>5개 권역생활권 × 월 × 6개 토픽</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>3) 사용 기술</h3>
+      <dl class="stack">
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Crawling</dt><dd>Selenium, BeautifulSoup</dd></div>
+        <div><dt>NLP</dt><dd>MeCab, KoBART, BERTopic, KR-SBERT</dd></div>
+        <div><dt>LLM</dt><dd>OpenAI GPT-4o API</dd></div>
+        <div><dt>Statistics</dt><dd>statsmodels, SciPy (ADF, 공적분, Granger)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <h2><span class="num">01</span>분석 파이프라인</h2>
+  <h3>1) 6단계 분석 파이프라인</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">① 수집</div><div class="d">Selenium · BeautifulSoup<br><b>21,996건</b> (14년 3개월)</div></div>
+    <div class="step"><div class="t">② 정제</div><div class="d">3단계 규칙 필터<br><b>17,075건</b> (−22.4%)</div></div>
+    <div class="step"><div class="t">③ 요약</div><div class="d">KoBART 추상적 요약<br><b>204 → 126자</b> (−38%)</div></div>
+    <div class="step"><div class="t">④ 토픽</div><div class="d">BERTopic<br>KR-SBERT · UMAP · HDBSCAN<br><b>20 → 6개 토픽</b></div></div>
+    <div class="step"><div class="t">⑤ 감성</div><div class="d">GPT-4o 제로샷 구조화 프롬프트 + 재시도<br>라벨 <b>99.5%</b></div></div>
+    <div class="step"><div class="t">⑥ 시계열 검정</div><div class="d">ADF · 공적분 · 교차상관 · Granger<br>권역 × 유형 × 감성 × 토픽 <b>180개</b></div></div>
+  </div>
+
+  <div class="two" style="margin-top:28px">
+    <div>
+      <div class="chart" data-type="hbar" data-title="2) 정제 단계별 데이터 규모 (건)">
+        <script type="application/json">{"labels":["원천 수집","본문 결측 제거","제목 중복 제거","지역 관련성 필터"],"series":[{"name":"건수","color":"#bfd7ff","values":[21996,21732,20428,17075]}],"fmt":"int","highlight":3}</script>
+      </div>
+      <p class="note">※ 중구는 ‘대전 중구’ 등 무관 기사가 섞여 2,418건 중 1,597건(66%) 제거</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3) 요약 · 감성 라벨링 효과</h3>
+      <div class="kpis" style="grid-template-columns:1fr">
+        <div class="kpi"><div class="v">204자 → 126자</div><div class="l">KoBART 요약으로 평균 본문 길이 38% 단축</div><div class="s">1,024토큰 초과 기사는 분할 후 병합</div></div>
+        <div class="kpi"><div class="v">94.8% → 99.5%</div><div class="l">GPT-4o 감성 라벨 커버리지 · 실패 건 자동 재시도</div><div class="s">미부여 882건 → 78건, 수작업 라벨 0건</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <h2><span class="num">02</span>토픽 · 감성 분석 결과</h2>
+  <div class="two">
+    <div class="chart" data-type="hbar" data-title="1) 토픽 분포 (6개 카테고리, 건)">
+      <script type="application/json">{"labels":["상권 개발 · 정비","주민 · 교육 지원","시설 설치 · 안전","어린이 · 공원","서비스 · 센터","부동산 정책 · 거래"],"series":[{"name":"기사 수","color":"#bfd7ff","values":[10693,2111,1772,1197,690,612]}],"fmt":"int"}</script>
+    </div>
+    <div class="chart" data-type="stack" data-title="2) 토픽별 평균 감성 비율">
+      <script type="application/json">{"labels":["상권 개발 · 정비","주민 · 교육 지원","시설 설치 · 안전","어린이 · 공원","서비스 · 센터","부동산 정책 · 거래"],"series":[{"name":"긍정","color":"#006fff","values":[0.452,0.606,0.473,0.714,0.451,0.282]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.327,0.261,0.322,0.202,0.385,0.321]},{"name":"부정","color":"#e5484d","values":[0.221,0.133,0.205,0.084,0.164,0.397]}],"fmt":"pct"}</script>
+    </div>
+    <div class="chart" data-type="stack" data-title="3) 권역생활권별 평균 감성 비율">
+      <script type="application/json">{"labels":["도심권","동남권","동북권","서남권","서북권"],"series":[{"name":"긍정","color":"#006fff","values":[0.453,0.399,0.534,0.541,0.51]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.33,0.32,0.3,0.299,0.322]},{"name":"부정","color":"#e5484d","values":[0.218,0.28,0.166,0.16,0.168]}],"fmt":"pct"}</script>
+    </div>
+    <div>
+      <h3 style="margin-top:0">4) 주요 해석</h3>
+      <ul class="list">
+        <li>‘부동산 정책 · 거래’ 토픽만 부정(0.40)이 긍정(0.28)보다 높음</li>
+        <li>‘어린이 · 공원’ 긍정 0.71, ‘주민 · 교육 지원’ 0.61 — 생활 밀착 토픽은 긍정 우세</li>
+        <li>동남권은 부정 비율 0.28로 가장 높고, 정책 · 거래 기사(354건)가 가장 많이 집중</li>
+        <li>전 권역 긍정 우세 (0.40 ~ 0.54)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <h2><span class="num">03</span>시계열 검정 및 인사이트</h2>
+  <h3>1) 검정 절차 및 결과</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>검정</th><th>목적</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>ADF 단위근 검정</td><td>시계열 정상성 확인</td><td>5개 권역 아파트 · 비아파트 거래량 모두 정상 (p &lt; 0.05)</td></tr>
+      <tr><td>공적분 검정</td><td>장기 균형 관계</td><td>아파트 · 비아파트 거래량 상관 0.74 ~ 0.82, 공적분 p ≤ 0.0046</td></tr>
+      <tr><td>교차상관 (Max Lag)</td><td>|lag| ≤ 6개월 = 단기 연동</td><td>단기 연동 조합: 전체 감성 2 / 30 → 토픽별 49 / 180</td></tr>
+      <tr><td>Granger 인과 검정</td><td>감성 1차 차분 · maxlag 3</td><td>유의(p &lt; 0.05): 전체 2 / 60, 토픽별 14 / 360 (‘주민 · 교육’ 토픽 8건)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two" style="margin-top:28px">
+    <div class="chart" data-type="col" data-title="2) 토픽 분해 효과 · 단기 연동 조합 비율">
+      <script type="application/json">{"labels":["전체 감성 (30개 조합)","토픽별 감성 (180개 조합)"],"series":[{"name":"단기 연동 비율","color":"#bfd7ff","values":[0.06666666666666667,0.2722222222222222]}],"fmt":"pct","highlight":1,"max":0.3}</script>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3) 인사이트</h3>
+      <ul class="list">
+        <li>뉴스를 토픽별로 분해해야 거래량과의 연동이 드러남 (<strong>단기 연동 7% → 27%</strong>)</li>
+        <li>아파트는 정책 · 구조적 토픽, 비아파트는 서비스 · 공원 등 생활 토픽과 연관</li>
+        <li>아파트가 비아파트보다 긍정 뉴스에 더 자주 단기 연동</li>
+        <li>도심권 · 서북권만 비아파트 거래가 아파트보다 많음 (서북권 150,447 vs 105,892건)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">※ 탐색적 분석: 360개 Granger 검정 중 유의 3.9%는 유의수준 5%와 비슷한 수준이므로, 인과 입증보다 권역 · 토픽별 이질성 탐색으로 해석합니다.</p>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="trading-system.html"><small>← 이전</small>금융 거래 전략 시스템</a>
+    <a class="next" href="apt-anomaly.html"><small>다음 →</small>서울시 아파트 거래량 이상탐지</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>반도체 시장 Market Intelligence 시스템 구축 | 윤세영</title>
+  <meta name="description" content="Airflow 시장 신호 파이프라인과 LangGraph 기반 Market Sensing·Decision Agent 개발">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projects">← Career Project</a>
+    <p class="eyebrow">Career Project</p>
+    <h1>반도체 시장 Market Intelligence 시스템 구축</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2026.06 ~ 2026.10 (5개월)</dd></div>
+      <div><dt>수행 기관</dt><dd>디에스이트레이드</dd></div>
+      <div><dt>담당 역할</dt><dd>Airflow 파이프라인 구축, AI Agent 개발·배포</dd></div>
+      <div><dt>핵심 성과</dt><dd>처리 4배 · 응답 16배 개선</dd></div>
+    </dl>
+    <div class="toc">
+      <a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#signal">2. Signal 마트 파이프라인</a><a href="#sensing">3. Market Sensing Agent</a><a href="#decision">4. Decision Agent · 리포트</a>
+    </div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <h3>1) 추진 배경 및 목적</h3>
+  <ul class="list">
+    <li>대량의 비정형 시장 정보에서 반도체 시장 변화 신호를 포착하고 분석할 수 있는 AI 기반 시스템 구축</li>
+    <li>시장 동향·전망 리포트 자동 생성과 심층 분석으로 사업 전략 수립 지원</li>
+  </ul>
+  <div class="two" style="margin-top:32px">
+    <div>
+      <h3>2) 주요 기능</h3>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>주요 기능</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>Signal 파이프라인</td><td>Airflow 기반 시장 변화 신호 생성 및 Mart 적재</td></tr>
+          <tr><td>BQ Domain 추천</td><td>BM25 기반 4계층 Business Question 추천</td></tr>
+          <tr><td>Market Sensing Agent</td><td>시장 동향·전망 리포트 자동 생성</td></tr>
+          <tr><td>Interactive Agent</td><td>분석 결과 심층 분석 및 멀티턴 후속 질의</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>3) 사용 기술</h3>
+      <dl class="stack">
+        <div><dt>Language</dt><dd>Python, SQL</dd></div>
+        <div><dt>Database &amp; Pipeline</dt><dd>Oracle, Airflow</dd></div>
+        <div><dt>AI</dt><dd>LangGraph, GLiNER, GAIA API</dd></div>
+        <div><dt>Web Search</dt><dd>Tavily, Serper</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, HCP</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2><span class="num">01</span>담당 업무 및 성과</h2>
+  <h3>1) 핵심 성과</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">AI Agent</div><div class="l">시장 동향·전망 리포트</div><div class="s">반도체 시장 신호 기반 분석 기능 개발</div></div>
+    <div class="kpi"><div class="v">약 4배</div><div class="l">데이터 처리 속도</div><div class="s">Airflow 파이프라인 병렬 처리 최적화</div></div>
+    <div class="kpi"><div class="v">약 16배</div><div class="l">모델 응답 속도</div><div class="s">GPU 기반 GLiNER 서빙 (CPU 대비)</div></div>
+  </div>
+  <h3>2) 담당 업무</h3>
+  <ul class="list">
+    <li>시장 변화 신호(Signal) 생성 및 Mart 적재를 위한 Airflow 7개 Task 파이프라인 개발, 병렬 처리 최적화로 처리 속도 약 4배 개선</li>
+    <li>GPU 기반 GLiNER 모델 서빙 환경을 구축해 CPU 대비 응답 속도 약 16배 개선</li>
+    <li>BM25 기반 4계층 BQ(Business Question) Domain 추천 기능 개발</li>
+    <li><strong>Market Sensing Agent:</strong> LangGraph 기반 Claim 생성·정합성 검증·Debate 및 시장 동향·전망 리포트 자동 생성 Agent 개발</li>
+    <li><strong>Interactive Agent:</strong> 다른 Agent 분석 결과의 심층 분석과 후속 질의를 지원하는 멀티턴 대화형 Agent 개발, 웹 검색 연계로 답변 품질 고도화</li>
+    <li>HCP 기반 Agent 시스템 배포, 아키텍처·노드별 기술 설계 문서 작성</li>
+  </ul>
+</section>
+
+<section id="signal">
+  <h2><span class="num">02</span>Signal 마트 파이프라인 (Airflow)</h2>
+  <h3>1) DAG 구성 · Airflow Asset 이벤트로 연결</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">ingestion_weekly</div><div class="d">매주 월 04:00 수집 · 스냅샷 커밋<br><b>Asset</b> ingestion/snapshot</div></div>
+    <div class="step"><div class="t">sensing_pipeline_weekly</div><div class="d">S0~S6 신호 생성 · 검증 · 발행<br><b>Asset</b> signal_mart/published</div></div>
+    <div class="step"><div class="t">market_sensing_prepare</div><div class="d">발행 마트를 불변 build로 봉인<br><b>Asset</b> signal_build/ready</div></div>
+    <div class="step"><div class="t">market_sensing_batch</div><div class="d">카드별 Sensing 실행 · 리포트 발행</div></div>
+  </div>
+
+  <h3>2) run_sensing 내부 S0~S6 스테이지</h3>
+  <pre class="code">python -m sensing_pipeline run --resume --strict</pre>
+  <div class="flow arrows">
+    <div class="step"><div class="t">S0 select <small>규칙</small></div><div class="d">as-of · window 기준 문서·청크 선택</div></div>
+    <div class="step"><div class="t">S1 observation <small class="llm">LLM</small></div><div class="d">청크당 1회 semantic frame 추출 (병렬 8)</div></div>
+    <div class="step"><div class="t">S2 enrich <small>규칙·검증</small></div><div class="d">축 13종 · 기간 · 방향 정규화 및 대조</div></div>
+    <div class="step"><div class="t">S3 pressure <small>규칙·검증</small></div><div class="d">tightening / easing 판정 대조 (LLM 이중 호출 제거)</div></div>
+    <div class="step"><div class="t">S4 anchor <small class="gpu">GPU</small></div><div class="d">seed → mention → GLiNER 3경로 개체 연결</div></div>
+    <div class="step"><div class="t">S5 signal <small>규칙</small></div><div class="d">anchor · 축 · pressure 단위 신호 생성</div></div>
+    <div class="step"><div class="t">S6 mart <small>검증·발행</small></div><div class="d">15개 사전 검사 후 2단계 커밋 발행</div></div>
+  </div>
+
+  <div class="three" style="margin-top:28px">
+    <div class="feat"><h4>변경된 단계만 재실행</h4><ul>
+      <li>체인 fingerprint(직전 단계 해시 + 설정 + 소스 sha256)로 바뀐 단계부터 재계산</li>
+      <li>청크 처리 원장(chunk_id · 내용 해시 · 추출 계약)으로 같은 청크의 LLM 재호출 차단</li></ul></div>
+    <div class="feat"><h4>LLM 1회 읽기 + 규칙 검증자</h4><ul>
+      <li>규칙 판정의 분류 불가(other) 55.6% → semantic frame 통합으로 규제 · 경쟁 축 관측 <b>349건</b> 추가</li>
+      <li>GLiNER는 미해결 관측치에만 적용, scope 확보율 <b>46% → 67%</b></li></ul></div>
+    <div class="feat"><h4>검증된 마트만 노출</h4><ul>
+      <li>15개 사전 검사 후 PREPARED → PUBLISHED 2단계 커밋, active pointer 전환</li>
+      <li>종료 코드로 일시 오류(재시도)와 데이터 오류(즉시 실패)를 Airflow에 구분 전달</li></ul></div>
+  </div>
+</section>
+
+<section id="sensing">
+  <h2><span class="num">03</span>Market Sensing Agent (LangGraph)</h2>
+  <h3>1) Sensing Graph · 신호 → Claim 판정 → 리포트 → 저장</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">입력 · 식별</div><div class="d">preflight_check<br>load_analysis_inputs<br>bind_execution_identity</div></div>
+    <div class="step"><div class="t">Claim 판정 <small>결정론</small></div><div class="d">project_signals<br>build_claims<br>shadow_admission<br>atomic_clearing<br>attach_metric_support</div></div>
+    <div class="step"><div class="t">파생 · 종합</div><div class="d">derive_claims<br>clear_derived_claims<br>synthesise_findings<br>build_report</div></div>
+    <div class="step"><div class="t">내러티브 루프 <small class="llm">LLM</small></div><div class="d">generate_narrative → judge_narrative<br>통과 → finish_narrative<br>거부 → repair_narrative (수리 예산 내 재판정, 실패 시 검증된 규칙 문장)</div></div>
+    <div class="step"><div class="t">저장 · 반환</div><div class="d">persist_oracle<br>gaia_return</div></div>
+  </div>
+  <p class="note">분기: 신호 0건이면 build_empty_report로 ‘변화 없음’ 리포트를 만들고 실행 기록을 저장합니다.</p>
+
+  <div class="three" style="margin-top:24px">
+    <div class="feat"><h4>결정론 Claim 판정</h4><ul>
+      <li>지지 강도 · 출처 다양성 · 직접성 · 합의 가중합에 반대 · 회의 · 과장 감쇠 적용</li>
+      <li>accepted / uncertain / rejected 3단계 판정</li></ul></div>
+    <div class="feat"><h4>문장 단위 근거 검증</h4><ul>
+      <li>근거 밖 수치 · 방향 · 확신도 상향을 규칙으로 먼저 차단</li>
+      <li>LLM judge가 4개 조건을 boolean 판정, 거부 시 repair</li></ul></div>
+    <div class="feat"><h4>재현 · 멱등 실행</h4><ul>
+      <li>입력 · 실행 fingerprint(sha256)로 실행 식별, 한 트랜잭션 저장</li>
+      <li>재실행 시 기존 run 채택, fingerprint 충돌은 거부</li></ul></div>
+  </div>
+</section>
+
+<section id="decision">
+  <h2><span class="num">04</span>Decision Agent · 리포트 자동 생성</h2>
+  <h3>1) Decision Graph · 전망 생성 → 쌍별 토론 → 전략 대안</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">전망 생성</div><div class="d">gen_outlooks → gen_axes → gen_gaps → gen_relations → assemble<br>단계별 검증, 실패 시 repair</div></div>
+    <div class="step"><div class="t">Phase B 토론</div><div class="d">prepare_debate → Send fan-out → run_pair × N(N−1) → reduce_pairs → run_moderator<br>쌍마다 7개 lens 판정 후 사회자가 관계 확정</div></div>
+    <div class="step"><div class="t">Decision Tail <small>결정론</small></div><div class="d">run_downstream(최종 관계 그래프) → assess_impact(Impact) → derive_implications(Implication) → build_strategic_alternatives(전략 대안 × 3)<br>순위 · 추천 표현 금지</div></div>
+  </div>
+
+  <div class="two" style="margin-top:24px">
+    <div class="feat">
+      <h4>토론 lens 7종</h4>
+      <p><b>LLM 적용:</b> causal_sufficiency · constraint · horizon · metric_observability<br>
+      <b>LLM 금지 · 결정론:</b> evidence_quality · confidence_leakage · counterclaim</p>
+      <p style="margin-top:8px"><b>관계 7종:</b> supports · weakens · contradicts · depends_on · can_coexist_with · requires_gap_resolution · future_recheck</p>
+    </div>
+    <div class="kpi" style="background:var(--blue-tint)">
+      <div class="v">20분 → 3~5분</div>
+      <div class="l">lens 판정 구간 단축</div>
+      <div class="s">쌍별 Send fan-out 병렬 토론</div>
+    </div>
+  </div>
+
+  <h3>2) 리포트 생성</h3>
+  <div class="two">
+    <div>
+      <div class="feat" style="margin-bottom:14px"><h4>Sensing 리포트 4종</h4><p>standard · company · technology · market</p></div>
+      <div class="feat"><h4>Composite 리포트 3종</h4><p>issue-outlook · strategy-options · ecosystem</p></div>
+    </div>
+    <div>
+      <div class="flow" style="grid-auto-flow:row;grid-template-columns:1fr">
+        <div class="step"><div class="t">① result package</div><div class="d">sha256 digest</div></div>
+        <div class="step"><div class="t">② 규칙 초안 · 인용 바인딩</div></div>
+        <div class="step"><div class="t">③ LLM 문장화 <small class="llm">strict JSON</small></div></div>
+        <div class="step"><div class="t">④ 경계 검증 → repair → 규칙 문장</div></div>
+        <div class="step"><div class="t">⑤ preservation gate 통과 시 서빙</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="../index.html#projects"><small>← 목록</small>전체 프로젝트</a>
+    <a class="next" href="dsai-agent.html"><small>다음 →</small>본사 AI Agent 솔루션(DSAI)</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

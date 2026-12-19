@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글로벌 전자기업 AI 기반 수요예측 모델 개발 및 고도화 | 윤세영</title>
+  <meta name="description" content="글로벌 약 70개 법인 SKU 단위 수요예측 및 프로모션 LIFT 모델 개발">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="container">
+    <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projects">← Career Project</a>
+    <p class="eyebrow">Career Project</p>
+    <h1>글로벌 전자기업 AI 기반 수요예측 모델 개발 및 고도화</h1>
+    <dl class="p-meta">
+      <div><dt>기간</dt><dd>2024.11 ~ 2025.12 (1년 1개월)</dd></div>
+      <div><dt>수행 기관</dt><dd>디에스이트레이드</dd></div>
+      <div><dt>담당 역할</dt><dd>수요예측 로직 고도화, LIFT 모델 개발</dd></div>
+      <div><dt>핵심 성과</dt><dd>SKU 수요예측 · 프로모션 시뮬레이션</dd></div>
+    </dl>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a></div>
+  </div>
+</header>
+
+<main class="p-body">
+<div class="container">
+
+<section id="intro">
+  <h2><span class="num">00</span>Intro</h2>
+  <h3>1) 추진 배경 및 목적</h3>
+  <ul class="list">
+    <li>글로벌 약 70개 법인·4대 제품군의 판매 특성과 제품 생애주기를 고려한 SKU 단위 수요예측 모델 고도화</li>
+    <li>수요예측과 프로모션 효과 시뮬레이션으로 재고 관리와 판매 전략 수립 지원</li>
+  </ul>
+  <div class="two" style="margin-top:32px">
+    <div>
+      <h3>2) 분석 항목</h3>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>분석 항목</th><th>방법론</th></tr></thead>
+        <tbody>
+          <tr><td>제품군 클러스터링</td><td>회귀 결정트리 (Regression Tree)</td></tr>
+          <tr><td>시계열 수요예측</td><td>ARIMA</td></tr>
+          <tr><td>기본 수요량 산출</td><td>PySpark 기반 Basic Sellout 로직</td></tr>
+          <tr><td>프로모션 효과 (LIFT)</td><td>Weibull Curve Fitting</td></tr>
+          <tr><td>성능 평가</td><td>법인·제품군별 정확도 / 달성률</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>3) 사용 기술</h3>
+      <dl class="stack">
+        <div><dt>Language</dt><dd>Python, SQL</dd></div>
+        <div><dt>Data Processing</dt><dd>Pandas, NumPy, PySpark</dd></div>
+        <div><dt>Modeling</dt><dd>Regression Tree, ARIMA, Weibull Curve Fitting</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2><span class="num">01</span>담당 업무 및 성과</h2>
+  <h3>1) 핵심 성과</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">약 70개 법인</div><div class="l">SKU 단위 수요예측</div><div class="s">4대 제품군 대상 재고 관리 의사결정 지원</div></div>
+    <div class="kpi"><div class="v">LIFT</div><div class="l">프로모션 효과 시뮬레이션</div><div class="s">제품 생애주기별 수요예측으로 판매 전략 수립 지원</div></div>
+  </div>
+  <h3>2) 담당 업무</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">① 클러스터링 · 예측</div><div class="d">제품별 판매 패턴과 생애주기 특성을 반영하기 위해 회귀 결정트리 기반 제품군 클러스터링과 ARIMA 시계열 예측 로직 고도화</div></div>
+    <div class="step"><div class="t">② Basic Sellout</div><div class="d">PySpark 기반 프로모션 데이터 파이프라인 구축, 프로모션 영향을 분리한 기본 수요량 산출 로직 개발</div></div>
+    <div class="step"><div class="t">③ LIFT 모델</div><div class="d">Weibull Curve 기반 프로모션 반등 효과(Lift) 추정 모델 개발 및 고도화</div></div>
+    <div class="step"><div class="t">④ 평가 · 운영</div><div class="d">법인·제품군별 정확도와 달성률 평가 지표 개발, 주간 배치 자동화와 운영 이관 체계 구축</div></div>
+  </div>
+</section>
+
+</div>
+<div class="container">
+  <nav class="pager" aria-label="프로젝트 이동">
+    <a href="dsai-agent.html"><small>← 이전</small>본사 AI Agent 솔루션(DSAI)</a>
+    <a class="next" href="store-analytics-platform.html"><small>다음 →</small>식음료 프랜차이즈 마케팅 플래닝 플랫폼</a>
+  </nav>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
