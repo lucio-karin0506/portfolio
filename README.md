@@ -16,7 +16,7 @@
    - 수상·논문: 1저자 논문(부동산 뉴스 토픽·감성 분석), 석사 학위논문(아파트 거래량 이상탐지), 한국컴퓨터종합학술대회 학사 논문 등재, 빅데이터 AI 융합 개발자 양성 과정 장려상
    - 자격: SQLD, 정보처리기사, ADsP
 3. **Skills**
-   - Python · SQL / ML·DL / LLM·AI Agent / Vector·Graph DB / Cloud·Database / MLOps
+   - Python · SQL / ML·DL / LLM·AI Agent / Vector·Graph DB / Cloud·Database / Data Engineering / MLOps
 4. **Career Project**
    - 반도체 시장 Market Intelligence 시스템 구축
    - 본사 AI Agent 솔루션(DSAI) 설계 및 개발

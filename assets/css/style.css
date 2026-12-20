@@ -107,7 +107,7 @@ section.alt { background: var(--bg-2); }
 .links-list a { word-break: break-all; }
 
 /* ---------- Skills ---------- */
-.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .skill-group h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 14px; }
 .skill { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
 .skill .name { font-weight: 600; font-size: 15px; }
