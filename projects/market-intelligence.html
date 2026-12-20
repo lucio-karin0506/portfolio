@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>반도체 시장 Market Intelligence 시스템 구축 | 윤세영</title>
-  <meta name="description" content="Airflow 시장 신호 파이프라인과 LangGraph 기반 Market Sensing·Decision Agent 개발">
+  <title>SK Hynix Market Intelligence 시스템 구축 | 윤세영</title>
+  <meta name="description" content="시장 신호 파이프라인과 Brief·Deep Report를 생성하는 Market Sensing Agent 개발">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
 </head>
-<body>
+<body class="theme-sk">
 <nav class="nav" aria-label="주요 메뉴">
   <div class="container">
     <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
@@ -28,15 +28,15 @@
   <div class="container">
     <a class="back" href="../index.html#projects">← Career Project</a>
     <p class="eyebrow">Career Project</p>
-    <h1>반도체 시장 Market Intelligence 시스템 구축</h1>
+    <h1>SK Hynix Market Intelligence 시스템 구축</h1>
     <dl class="p-meta">
       <div><dt>기간</dt><dd>2026.06 ~ 2026.10 (5개월)</dd></div>
       <div><dt>수행 기관</dt><dd>디에스이트레이드</dd></div>
-      <div><dt>담당 역할</dt><dd>Airflow 파이프라인 구축, AI Agent 개발·배포</dd></div>
-      <div><dt>핵심 성과</dt><dd>처리 4배 · 응답 16배 개선</dd></div>
+      <div><dt>담당 역할</dt><dd>Signal 파이프라인 구축, AI Agent 개발·고도화</dd></div>
+      <div><dt>핵심 성과</dt><dd>처리 4배 · 모델 응답 16배 · 질의 응답 5배 개선</dd></div>
     </dl>
     <div class="toc">
-      <a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#signal">2. Signal 마트 파이프라인</a><a href="#sensing">3. Market Sensing Agent</a><a href="#decision">4. Decision Agent · 리포트</a>
+      <a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#signal">2. Signal 파이프라인</a><a href="#sensing">3. Market Sensing Agent</a>
     </div>
   </div>
 </header>
@@ -48,31 +48,115 @@
   <h2><span class="num">00</span>Intro</h2>
   <h3>1) 추진 배경 및 목적</h3>
   <ul class="list">
-    <li>대량의 비정형 시장 정보에서 반도체 시장 변화 신호를 포착하고 분석할 수 있는 AI 기반 시스템 구축</li>
-    <li>시장 동향·전망 리포트 자동 생성과 심층 분석으로 사업 전략 수립 지원</li>
+    <li><strong>목적:</strong> 사람이 다 읽기 어려운 대량의 내부 문서(사내 메일 · Confluence · 파일 시스템 등)와 외부 문서(뉴스 · 공시자료 등)에서 반도체 시장의 변화를 자동으로 찾아내고, 시장 동향 · 전망 리포트까지 자동으로 작성해 사업 전략 수립을 지원</li>
+    <li><strong>① 시장 변화 찾기:</strong> 내부 · 외부 시장 문서를 파싱한 뒤 조각 단위로 나눈 <b>청크 데이터</b>를 읽어, “시장이 어떻게 변하고 있는지”를 한 건 단위의 <b>Signal</b>로 만들어 DB에 적재</li>
+    <li><strong>② 리포트 자동 작성:</strong> 사용자가 분석하고 싶은 주제를 입력하면, 적재된 Signal을 근거로 동향을 요약하는 <b>Brief Report</b>와 전망 · 전략 대안까지 다루는 <b>Deep Report</b>를 자동 생성</li>
+    <li><strong>③ 믿을 수 있는 리포트:</strong> 리포트의 모든 문장에 근거 원문을 연결하고, 근거에 없는 숫자나 단정적인 표현은 내보내기 전에 걸러냄</li>
   </ul>
+
+  <h3>2) 시스템 아키텍처</h3>
+  <div class="arch-wrap">
+    <svg class="arch" viewBox="0 0 940 440" role="img" aria-label="시스템 아키텍처: 내부·외부 시장 문서를 나눈 청크 데이터가 Airflow Signal 파이프라인을 거쳐 Oracle Signal Mart에 적재되고, Market Sensing Agent가 Signal Mart를 검색해 리포트를 생성">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hd" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="zone" x="20" y="92" width="740" height="198" rx="14"/>
+      <text class="zl" x="36" y="276">HCP (Hynix Cloud Platform) · Cloud 리소스 3개</text>
+
+      <rect class="ext" x="45" y="12" width="170" height="52" rx="10"/>
+      <text class="tt" x="130" y="35" text-anchor="middle">시장 문서</text>
+      <text class="sub" x="130" y="53" text-anchor="middle">내부 · 외부 데이터</text>
+      <path class="ln" d="M215 38H304" marker-end="url(#ah)"/>
+      <text class="lb" x="263" y="29" text-anchor="middle">파싱 · 청킹</text>
+      <rect class="ext" x="312" y="12" width="170" height="52" rx="10"/>
+      <text class="tt" x="397" y="35" text-anchor="middle">청크 데이터</text>
+      <text class="sub" x="397" y="53" text-anchor="middle">파싱 후 조각 단위로 분할</text>
+
+      <rect class="ext" x="560" y="12" width="165" height="52" rx="10"/>
+      <text class="tt" x="642" y="44" text-anchor="middle">사용자</text>
+      <text class="lb" x="740" y="32">Sensing Card 작성</text>
+      <text class="lb" x="740" y="50">Brief / Deep · 리포트 유형 선택</text>
+
+      <rect class="res" x="40" y="122" width="165" height="110" rx="10"/>
+      <text class="tt" x="122" y="156" text-anchor="middle"><tspan class="num">①</tspan> GLiNER GPU 서버</text>
+      <text class="sub" x="122" y="182" text-anchor="middle">문장에서 기업 · 제품명을</text>
+      <text class="sub" x="122" y="201" text-anchor="middle">찾는 모델 서빙</text>
+
+      <rect class="res" x="300" y="122" width="195" height="110" rx="10"/>
+      <text class="tt" x="397" y="156" text-anchor="middle"><tspan class="num">②</tspan> Signal 파이프라인</text>
+      <text class="sub" x="397" y="182" text-anchor="middle">Airflow · 7개 Task · 주간 배치</text>
+      <text class="sub" x="397" y="201" text-anchor="middle">LLM: GLM-5.3-Flash</text>
+
+      <rect class="res" x="545" y="122" width="195" height="110" rx="10"/>
+      <text class="tt" x="642" y="156" text-anchor="middle"><tspan class="num">③</tspan> Market Sensing Agent</text>
+      <text class="sub" x="642" y="179" text-anchor="middle">GAIA API 기반 Agent</text>
+      <text class="sub" x="642" y="197" text-anchor="middle">Brief · Deep Report 생성</text>
+      <text class="sub" x="642" y="215" text-anchor="middle">LLM: GLM-5.3-Flash, Qwen3.6</text>
+
+      <rect class="ext" x="800" y="127" width="125" height="100" rx="10"/>
+      <text class="tt" x="862" y="160" text-anchor="middle">리포트</text>
+      <text class="sub" x="862" y="184" text-anchor="middle">Brief 계열 4종</text>
+      <text class="sub" x="862" y="203" text-anchor="middle">Deep 계열 3종</text>
+
+      <path class="db" d="M425 345V405A95 14 0 0 0 615 405V345"/>
+      <ellipse class="db" cx="520" cy="345" rx="95" ry="14"/>
+      <text class="tt" x="520" y="386" text-anchor="middle">Oracle · Signal Mart</text>
+
+      <path class="ln" d="M397 64V116" marker-end="url(#ah)"/>
+      <path class="ln" d="M642 64V116" marker-end="url(#ah)"/>
+      <path class="ln" d="M300 178H211" marker-end="url(#ah)"/>
+      <text class="lb" x="253" y="168" text-anchor="middle">개체 인식 요청</text>
+      <path class="ln" d="M740 177H794" marker-end="url(#ah)"/>
+      <path class="ln" d="M397 232V378H419" marker-end="url(#ah)"/>
+      <text class="lb" x="387" y="318" text-anchor="end">Signal 적재</text>
+      <text class="lb" x="387" y="336" text-anchor="end">(주간 배치)</text>
+      <path class="ln" d="M642 232V378H621" marker-end="url(#ah)"/>
+      <text class="lb" x="652" y="318">Signal 검색</text>
+    </svg>
+  </div>
+  <ul class="arch-steps">
+    <li><b>시장 문서</b> — 내부 데이터(사내 메일 · Confluence · 파일 시스템 등)와 외부 데이터(뉴스 · 공시자료 등)를 파싱한 뒤 조각 단위로 나눠(청킹) 청크 데이터로 준비</li>
+    <li><b>① GLiNER GPU 서버</b> — 문장에서 기업 · 제품 · 기술 이름을 찾아주는 모델을 GPU로 서빙</li>
+    <li><b>② Signal 파이프라인</b> — 시장 문서를 직접 읽지 않고 청크 데이터를 입력으로 받아 Airflow가 매주 Signal을 생성(이때 ①을 호출)하고 Oracle의 Signal Mart에 적재</li>
+    <li><b>③ Market Sensing Agent</b> — 사용자가 Sensing Card를 작성하고 Brief / Deep 및 리포트 유형(7종 중 하나)을 고르면, GAIA API 기반 Agent가 Signal Mart에서 관련 Signal을 검색해 리포트를 생성</li>
+  </ul>
+
+  <h3>3) 주요 용어</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>용어</th><th>뜻</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td>청크 데이터</td><td>내부 · 외부 시장 문서를 파싱한 뒤 조각(청크) 단위로 나눈 데이터. Signal 파이프라인의 입력</td><td>“…HBM capacity is sold out…”이 포함된 문단</td></tr>
+      <tr><td>Signal</td><td>청크 데이터에서 만들어 낸 ‘시장 변화 한 건’. 무엇이(대상), 어떤 면에서, 어떻게 변하는지를 근거 문장과 함께 저장</td><td>대상 HBM · 공급 능력 · 부족 심화</td></tr>
+      <tr><td>Signal Mart</td><td>완성된 Signal을 모아 두는 Oracle DB 저장소. Agent는 여기서 Signal을 검색</td><td>—</td></tr>
+      <tr><td>Sensing Card</td><td>사용자가 분석하고 싶은 시장 주제를 적는 카드. 리포트는 이 카드 단위로 생성</td><td>“Hyperscaler의 컴퓨팅 파워 확보 동향과 병목은?”</td></tr>
+      <tr><td>BQ Domain</td><td>시장 주제(BQ, Business Question)가 어느 분야에 속하는지 나타내는 4단계 분류 체계 (산업 → 분야 → 주제 → 대상)</td><td>AI산업 → AI Infra → 데이터센터 · 클라우드 → Microsoft, 구글, AWS</td></tr>
+      <tr><td>Claim (주장)</td><td>Signal을 근거로 만든 ‘한 문장짜리 결론’. 지지 · 반대 · 맥락 Signal이 함께 붙고, 심사를 통과한 Claim만 리포트에 사용</td><td>“HBM 공급 부족이 심화되고 있다” (지지 Signal 3건)</td></tr>
+      <tr><td>Brief Report</td><td>Signal을 모아 “지금 시장에서 무슨 일이 일어나고 있는지”를 정리한 동향 리포트</td><td>기업분석, 기술동향, 시장조사</td></tr>
+      <tr><td>Deep Report</td><td>앞으로의 전개(전망)를 여러 개 세우고 서로 검증시킨 뒤, 사업 영향과 전략 대안까지 제시하는 심층 리포트</td><td>이슈 진단 및 전망, 전략옵션 비교</td></tr>
+    </tbody>
+  </table></div>
+
   <div class="two" style="margin-top:32px">
     <div>
-      <h3>2) 주요 기능</h3>
+      <h3>4) 주요 기능</h3>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>주요 기능</th><th>내용</th></tr></thead>
         <tbody>
-          <tr><td>Signal 파이프라인</td><td>Airflow 기반 시장 변화 신호 생성 및 Mart 적재</td></tr>
-          <tr><td>BQ Domain 추천</td><td>BM25 기반 4계층 Business Question 추천</td></tr>
-          <tr><td>Market Sensing Agent</td><td>시장 동향·전망 리포트 자동 생성</td></tr>
-          <tr><td>Interactive Agent</td><td>분석 결과 심층 분석 및 멀티턴 후속 질의</td></tr>
+          <tr><td>Signal 파이프라인</td><td>시장 문서의 청크 데이터에서 Signal을 만들어 DB에 적재하는 과정을 매주 자동 실행</td></tr>
+          <tr><td>BQ Domain 추천</td><td>사용자가 입력한 시장 주제가 어느 BQ Domain에 해당하는지 찾아서 추천</td></tr>
+          <tr><td>Market Sensing Agent</td><td>Signal을 근거로 Brief Report · Deep Report를 자동 작성</td></tr>
+          <tr><td>Interactive Agent</td><td>리포트 등 분석 결과에 대해 추가 질문을 이어갈 수 있는 대화형 Agent</td></tr>
         </tbody>
       </table></div>
     </div>
     <div>
-      <h3>3) 사용 기술</h3>
+      <h3>5) 사용 기술</h3>
       <dl class="stack">
         <div><dt>Language</dt><dd>Python, SQL</dd></div>
         <div><dt>Database &amp; Pipeline</dt><dd>Oracle, Airflow</dd></div>
-        <div><dt>AI</dt><dd>LangGraph, GLiNER, GAIA API</dd></div>
+        <div><dt>AI</dt><dd>LangGraph, GLiNER, GLM-5.3-Flash, Qwen3.6, GAIA API</dd></div>
         <div><dt>Web Search</dt><dd>Tavily, Serper</dd></div>
         <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, HCP</dd></div>
       </dl>
+      <p class="note">* GAIA API: SK Hynix 내부에서 지원되는 Agent 개발 지원 API<br>* HCP: Hynix Cloud Platform</p>
     </div>
   </div>
 </section>
@@ -81,120 +165,137 @@
   <h2><span class="num">01</span>담당 업무 및 성과</h2>
   <h3>1) 핵심 성과</h3>
   <div class="kpis">
-    <div class="kpi"><div class="v">AI Agent</div><div class="l">시장 동향·전망 리포트</div><div class="s">반도체 시장 신호 기반 분석 기능 개발</div></div>
-    <div class="kpi"><div class="v">약 4배</div><div class="l">데이터 처리 속도</div><div class="s">Airflow 파이프라인 병렬 처리 최적화</div></div>
-    <div class="kpi"><div class="v">약 16배</div><div class="l">모델 응답 속도</div><div class="s">GPU 기반 GLiNER 서빙 (CPU 대비)</div></div>
+    <div class="kpi"><div class="v">약 4배</div><div class="l">Signal 파이프라인 처리 속도</div><div class="s">병렬 처리 최적화</div></div>
+    <div class="kpi"><div class="v">약 16배</div><div class="l">GLiNER 모델 응답 속도</div><div class="s">GPU 서빙 전환 (CPU 대비)</div></div>
+    <div class="kpi"><div class="v">300초 → 1분</div><div class="l">Interactive Agent 질의 응답 시간</div><div class="s">노드 로직 재설계 (질의 1건 기준, 약 5배)</div></div>
   </div>
   <h3>2) 담당 업무</h3>
   <ul class="list">
-    <li>시장 변화 신호(Signal) 생성 및 Mart 적재를 위한 Airflow 7개 Task 파이프라인 개발, 병렬 처리 최적화로 처리 속도 약 4배 개선</li>
-    <li>GPU 기반 GLiNER 모델 서빙 환경을 구축해 CPU 대비 응답 속도 약 16배 개선</li>
-    <li>BM25 기반 4계층 BQ(Business Question) Domain 추천 기능 개발</li>
-    <li><strong>Market Sensing Agent:</strong> LangGraph 기반 Claim 생성·정합성 검증·Debate 및 시장 동향·전망 리포트 자동 생성 Agent 개발</li>
-    <li><strong>Interactive Agent:</strong> 다른 Agent 분석 결과의 심층 분석과 후속 질의를 지원하는 멀티턴 대화형 Agent 개발, 웹 검색 연계로 답변 품질 고도화</li>
-    <li>HCP 기반 Agent 시스템 배포, 아키텍처·노드별 기술 설계 문서 작성</li>
+    <li><strong>Signal 파이프라인 생성:</strong> 내부 · 외부 시장 문서의 청크 데이터에서 Signal을 생성해 Oracle DB에 적재하기까지의 과정을 Airflow 7개 Task로 자동화하고, 병렬 처리 최적화로 처리 속도를 <b>약 4배</b> 개선</li>
+    <li><strong>GLiNER 모델 서빙:</strong> 문장에서 기업 · 제품 이름을 찾는 GLiNER 모델을 GPU 서버로 서빙해 CPU 대비 응답 속도를 <b>약 16배</b> 개선</li>
+    <li><strong>Market Sensing Agent 개발:</strong> Signal을 근거로 시장 동향 리포트(Brief)와 전망 · 전략 대안 리포트(Deep)를 자동 작성하는 Agent를 개발해 HCP에 배포 (리포트 <b>7종</b>). 현업이 지정한 <b>20개 주제</b>의 Golden Set 답변으로 리포트 품질 검증</li>
+    <li><strong>BQ Domain 추천 기능 개발:</strong> 사용자가 시장 주제를 입력하면 4단계 BQ Domain 중 해당하는 분야를 BM25 키워드 검색으로 찾아 추천하는 기능 개발</li>
+    <li><strong>Interactive Agent 개선 및 고도화:</strong> 기존에는 처리 단계(노드)마다 대부분 LLM 프롬프트에 의존해 질의 1건에 <b>약 300초</b>가 걸리던 것을, 노드 로직을 재설계해 <b>약 1분 내외</b>로 단축. 웹 검색 연계로 답변 품질 고도화</li>
   </ul>
 </section>
 
 <section id="signal">
-  <h2><span class="num">02</span>Signal 마트 파이프라인 (Airflow)</h2>
-  <h3>1) DAG 구성 · Airflow Asset 이벤트로 연결</h3>
-  <div class="flow arrows">
-    <div class="step"><div class="t">ingestion_weekly</div><div class="d">매주 월 04:00 수집 · 스냅샷 커밋<br><b>Asset</b> ingestion/snapshot</div></div>
-    <div class="step"><div class="t">sensing_pipeline_weekly</div><div class="d">S0~S6 신호 생성 · 검증 · 발행<br><b>Asset</b> signal_mart/published</div></div>
-    <div class="step"><div class="t">market_sensing_prepare</div><div class="d">발행 마트를 불변 build로 봉인<br><b>Asset</b> signal_build/ready</div></div>
-    <div class="step"><div class="t">market_sensing_batch</div><div class="d">카드별 Sensing 실행 · 리포트 발행</div></div>
+  <h2><span class="num">02</span>Signal 파이프라인</h2>
+  <h3>1) Signal이란</h3>
+  <p class="callout"><b>Signal = 시장 문서의 청크에서 만들어 낸 ‘시장 변화 한 건’.</b> 파이프라인은 문서를 직접 읽지 않고, 문서를 파싱한 뒤 조각 단위로 나눠 둔 <b>청크 데이터</b>를 읽습니다. 청크에서 문장 단위의 사실을 먼저 뽑은 다음 <b>같은 대상 · 같은 변화</b>를 말하는 사실끼리 하나로 묶습니다. 여러 문서가 같은 이야기를 하면 Signal 하나에 근거가 여러 개 붙고, 모든 Signal은 근거가 된 원문 문장까지 거슬러 올라갈 수 있습니다.</p>
+  <div class="flow arrows" style="margin-top:18px">
+    <div class="step"><div class="t">① 시장 문서</div><div class="d"><b>내부:</b> 사내 메일 · Confluence · 파일 시스템 등<br><b>외부:</b> 뉴스 · 공시자료 등</div></div>
+    <div class="step"><div class="t">② 청크 데이터 <small>파이프라인 입력</small></div><div class="d">문서를 파싱한 뒤 조각 단위로 나눈 데이터<br><b>예:</b> “…HBM capacity is sold out…”이 포함된 문단</div></div>
+    <div class="step"><div class="t">③ 관측</div><div class="d">청크에서 뽑은 ‘시장 사실 한 문장’<br><b>예:</b> HBM 생산 물량이 매진됐다</div></div>
+    <div class="step"><div class="t">④ Signal</div><div class="d">같은 대상 · 같은 변화의 관측을 묶은 것<br><b>예:</b> HBM · 공급 능력 · 부족 심화 (근거 관측 여러 건)</div></div>
   </div>
 
-  <h3>2) run_sensing 내부 S0~S6 스테이지</h3>
-  <pre class="code">python -m sensing_pipeline run --resume --strict</pre>
-  <div class="flow arrows">
-    <div class="step"><div class="t">S0 select <small>규칙</small></div><div class="d">as-of · window 기준 문서·청크 선택</div></div>
-    <div class="step"><div class="t">S1 observation <small class="llm">LLM</small></div><div class="d">청크당 1회 semantic frame 추출 (병렬 8)</div></div>
-    <div class="step"><div class="t">S2 enrich <small>규칙·검증</small></div><div class="d">축 13종 · 기간 · 방향 정규화 및 대조</div></div>
-    <div class="step"><div class="t">S3 pressure <small>규칙·검증</small></div><div class="d">tightening / easing 판정 대조 (LLM 이중 호출 제거)</div></div>
-    <div class="step"><div class="t">S4 anchor <small class="gpu">GPU</small></div><div class="d">seed → mention → GLiNER 3경로 개체 연결</div></div>
-    <div class="step"><div class="t">S5 signal <small>규칙</small></div><div class="d">anchor · 축 · pressure 단위 신호 생성</div></div>
-    <div class="step"><div class="t">S6 mart <small>검증·발행</small></div><div class="d">15개 사전 검사 후 2단계 커밋 발행</div></div>
+  <h3>2) Signal에 담기는 정보</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>항목</th><th>뜻</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>대상</td><td>무엇에 대한 이야기인가</td><td>기업 · 제품 · 기술 (예: 엔비디아, HBM)</td></tr>
+      <tr><td>원인 측면</td><td>시장의 어느 면에서 생긴 변화인가</td><td>공급 능력 · 수요 · 비용 · 거시 경제 · 규제 · 경쟁 (6가지)</td></tr>
+      <tr><td>영향 측면</td><td>사업의 어디에 영향을 주는가</td><td>매출 · 마진 · 투자 · 수주 · 실적 전망 등 (8가지)</td></tr>
+      <tr><td>방향</td><td>시장 상황이 빡빡해지는가, 풀리는가</td><td>심화(tightening) · 완화(easing)</td></tr>
+      <tr><td>시점</td><td>언제의 이야기인가</td><td>현재 · 향후 전망 · 리스크 · 과거</td></tr>
+      <tr><td>근거</td><td>어느 문서의 어느 문장에서 나왔는가</td><td>원문 문장과 출처 문서</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3) Signal의 3가지 유형</h3>
+  <div class="three">
+    <div class="feat"><h4>Pressure · 압력</h4><ul>
+      <li>시장을 조이거나 푸는 힘이 작용하고 있다는 신호</li>
+      <li><b>예:</b> “HBM 생산 물량이 매진됐다” → 공급 능력, 부족 심화</li></ul></div>
+    <div class="feat"><h4>State · 상태</h4><ul>
+      <li>측정된 수치가 보고됐다는 신호 (방향 없이 수준만 기록)</li>
+      <li><b>예:</b> “마이크론이 3분기 매출 가이던스로 335억 달러를 제시했다”</li></ul></div>
+    <div class="feat"><h4>Event · 사건</h4><ul>
+      <li>특정 시점에 일어난 변화를 알리는 신호</li>
+      <li><b>예:</b> “N2 공정이 양산에 들어갔다”</li></ul></div>
   </div>
 
-  <div class="three" style="margin-top:28px">
-    <div class="feat"><h4>변경된 단계만 재실행</h4><ul>
-      <li>체인 fingerprint(직전 단계 해시 + 설정 + 소스 sha256)로 바뀐 단계부터 재계산</li>
-      <li>청크 처리 원장(chunk_id · 내용 해시 · 추출 계약)으로 같은 청크의 LLM 재호출 차단</li></ul></div>
-    <div class="feat"><h4>LLM 1회 읽기 + 규칙 검증자</h4><ul>
-      <li>규칙 판정의 분류 불가(other) 55.6% → semantic frame 통합으로 규제 · 경쟁 축 관측 <b>349건</b> 추가</li>
-      <li>GLiNER는 미해결 관측치에만 적용, scope 확보율 <b>46% → 67%</b></li></ul></div>
-    <div class="feat"><h4>검증된 마트만 노출</h4><ul>
-      <li>15개 사전 검사 후 PREPARED → PUBLISHED 2단계 커밋, active pointer 전환</li>
-      <li>종료 코드로 일시 오류(재시도)와 데이터 오류(즉시 실패)를 Airflow에 구분 전달</li></ul></div>
+  <h3>4) Signal을 만드는 7개 Task</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">T1 s0_select</div><div class="d">분석할 청크 고르기</div></div>
+    <div class="step"><div class="t">T2 s1_s3_semantic <small class="llm">LLM</small></div><div class="d">청크에서 사실 뽑기</div></div>
+    <div class="step"><div class="t">T3 s4_anchor <small class="gpu">GPU</small></div><div class="d">사실을 대상에 연결</div></div>
+    <div class="step"><div class="t">T4 s5_build_signals</div><div class="d">Signal로 묶기</div></div>
+    <div class="step"><div class="t">T5 verify_signal_population</div><div class="d">적재 전 자동 점검</div></div>
+    <div class="step"><div class="t">T6 s6_publish</div><div class="d">DB 적재 · 공개</div></div>
+    <div class="step"><div class="t">T7 curation</div><div class="d">대상 사전 정비</div></div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:18px"><table class="tbl">
+    <thead><tr><th>Task</th><th>하는 일</th><th>성과 · 효과</th></tr></thead>
+    <tbody>
+      <tr><td>T1 s0_select</td><td>청크 데이터 중 기준일과 분석 기간에 맞는 것만 골라 고정</td><td>같은 기준일로 다시 실행하면 항상 같은 결과. 기준일 이후 데이터는 한 건도 섞이지 않음</td></tr>
+      <tr><td>T2 s1_s3_semantic</td><td>LLM(GLM-5.3-Flash)이 청크를 읽고 관측 문장 · 측면 · 방향을 한 번에 추출</td><td>LLM의 TPM / RPM(분당 토큰 · 요청 한도) 자원 현황에 맞춰 호출을 병렬 처리해 처리 시간 단축. 청크당 LLM 호출 1회, 이미 읽은 청크는 재호출 0회</td></tr>
+      <tr><td>T3 s4_anchor</td><td>관측이 어느 기업 · 제품 · 기술 이야기인지 연결 (사전 조회 → 못 찾은 것만 GLiNER)</td><td>대상을 찾은 관측 비율 46% → <b>67%</b>. GLiNER GPU 서빙으로 응답 속도 <b>약 16배</b></td></tr>
+      <tr><td>T4 s5_build_signals</td><td>대상 · 변화가 같은 관측을 하나의 Signal로 묶고 유형(Pressure · State · Event) 부여</td><td>여러 문서의 같은 이야기가 Signal 1건으로 정리됨. 다시 실행해도 중복 적재 0건</td></tr>
+      <tr><td>T5 verify_signal_population</td><td>만들어진 Signal 전체를 15개 항목으로 자동 점검 (ID 중복, 근거 문서 연결 여부 등)</td><td>문제가 있으면 DB에 한 건도 쓰지 않아 잘못된 데이터 유입을 사전 차단</td></tr>
+      <tr><td>T6 s6_publish</td><td>점검을 통과한 Signal을 Oracle Signal Mart에 적재하고 최신 데이터로 전환</td><td>적재가 전부 끝난 뒤에만 전환해, Agent는 항상 완성된 최신 데이터만 조회</td></tr>
+      <tr><td>T7 curation</td><td>같은 회사가 다른 이름으로 중복 등록된 대상 사전을 정리 (예: “TESLA, Inc.” / “Tesla Inc”)</td><td>20개 기업 병합 → 대상 402 → 382개, 중복으로 갈라졌던 Signal 108 → 104건</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5) 운영을 위한 설계</h3>
+  <div class="three">
+    <div class="feat"><h4>바뀐 부분만 다시 실행</h4><ul>
+      <li>중간에 실패하거나 설정이 바뀌면 처음부터가 아니라 영향받는 Task부터 재실행</li>
+      <li>이미 끝난 LLM 호출 결과는 재사용해 시간과 비용 절감</li></ul></div>
+    <div class="feat"><h4>오류 종류에 따라 다르게 대응</h4><ul>
+      <li>네트워크 같은 일시적 오류는 Airflow가 자동 재시도</li>
+      <li>데이터 자체의 오류는 재시도하지 않고 즉시 실패 처리</li></ul></div>
+    <div class="feat"><h4>다음 작업 자동 연결</h4><ul>
+      <li>문서 수집 · 파싱 · 청킹이 끝나면 Signal 파이프라인이 자동 시작</li>
+      <li>Signal 적재가 끝나면 리포트 생성 Agent가 자동 시작</li></ul></div>
   </div>
 </section>
 
 <section id="sensing">
-  <h2><span class="num">03</span>Market Sensing Agent (LangGraph)</h2>
-  <h3>1) Sensing Graph · 신호 → Claim 판정 → 리포트 → 저장</h3>
+  <h2><span class="num">03</span>Market Sensing Agent</h2>
+  <h3>1) 전체 흐름 · 주제 입력부터 리포트까지</h3>
   <div class="flow arrows">
-    <div class="step"><div class="t">입력 · 식별</div><div class="d">preflight_check<br>load_analysis_inputs<br>bind_execution_identity</div></div>
-    <div class="step"><div class="t">Claim 판정 <small>결정론</small></div><div class="d">project_signals<br>build_claims<br>shadow_admission<br>atomic_clearing<br>attach_metric_support</div></div>
-    <div class="step"><div class="t">파생 · 종합</div><div class="d">derive_claims<br>clear_derived_claims<br>synthesise_findings<br>build_report</div></div>
-    <div class="step"><div class="t">내러티브 루프 <small class="llm">LLM</small></div><div class="d">generate_narrative → judge_narrative<br>통과 → finish_narrative<br>거부 → repair_narrative (수리 예산 내 재판정, 실패 시 검증된 규칙 문장)</div></div>
-    <div class="step"><div class="t">저장 · 반환</div><div class="d">persist_oracle<br>gaia_return</div></div>
+    <div class="step"><div class="t">① Sensing Card 작성</div><div class="d">분석할 시장 주제 입력</div></div>
+    <div class="step"><div class="t">② BQ Domain 추천</div><div class="d">주제의 분야 찾기</div></div>
+    <div class="step"><div class="t">③ Signal 검색</div><div class="d">관련 Signal 수집</div></div>
+    <div class="step"><div class="t">④ Brief Report</div><div class="d">시장 동향 작성</div></div>
+    <div class="step"><div class="t">⑤ Deep Report</div><div class="d">전망 · 전략 대안 도출</div></div>
+    <div class="step"><div class="t">⑥ 저장 · 발행</div><div class="d">리포트 제공</div></div>
   </div>
-  <p class="note">분기: 신호 0건이면 build_empty_report로 ‘변화 없음’ 리포트를 만들고 실행 기록을 저장합니다.</p>
+  <div class="tbl-wrap" style="margin-top:18px"><table class="tbl">
+    <thead><tr><th>단계</th><th>하는 일</th><th>핵심 · 효과</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td>① Sensing Card 작성</td><td>사용자가 분석하고 싶은 시장 주제를 입력하고 Brief / Deep 및 리포트 유형을 선택</td><td>리포트 7종 중 목적에 맞는 유형을 골라 생성</td><td>“Hyperscaler의 컴퓨팅 파워 확보 동향과 병목은?”<br>→ Brief · 시장조사 리포트 선택</td></tr>
+      <tr><td>② BQ Domain 추천</td><td><b>①</b> 주제 문장을 단어 단위로 나누고(영문 대소문자 통일, 한글 조사 제거)<br><b>②</b> BQ Domain의 각 항목(산업 &gt; 분야 &gt; 주제 &gt; 대상)에 등록된 이름 · 대표 키워드와 BM25로 점수 계산 — 일치하는 단어가 많을수록, 흔하지 않은 단어가 맞을수록 높은 점수<br><b>③</b> 점수가 높은 항목을 4단계 경로로 추천하고, 사용자가 선택 · 수정해 확정</td><td>사용자가 분류 체계를 몰라도 주제 문장만 쓰면 분석할 분야가 정해짐</td><td>AI산업 &gt; AI Infra &gt; 데이터센터 · 클라우드 &gt; Microsoft, 구글, AWS</td></tr>
+      <tr><td>③ Signal 검색</td><td><b>①</b> 대상 검색: 확정된 분야의 대상(기업 · 제품 · 기술)에 연결된 Signal 수집<br><b>②</b> 키워드 검색: 주제의 단어로 Signal 문장을 BM25 검색해 상위 20건 수집 (Signal의 표준 용어에 가장 높은 가중치)<br><b>③</b> 두 결과를 합친 후보 중 주제와의 관련도 점수가 기준 이상인 Signal만 채택<br><b>④</b> 채택한 Signal마다 역할 부여 — 주제를 뒷받침하는 근거 / 반대 근거 / 배경 정보</td><td>리포트 기준일 이후에 알려진 정보와, 발행이 확정되지 않은 Signal은 제외해 그 시점에 알 수 있던 검증된 정보만 사용</td><td>· Microsoft · 데이터센터 설비투자 · 확대<br>· HBM · 공급 능력 · 부족 심화<br>· 데이터센터 · 전력 비용 · 상승</td></tr>
+      <tr><td>④ Brief Report</td><td><b>Claim 만들기:</b> 검색된 Signal을 주제의 관점에서 ‘한 문장짜리 결론’(Claim)으로 바꾸고, 근거 Signal을 역할별로 붙임 — 같은 방향이면 지지, 반대 방향(완화)이면 반대, 리스크 · 배경이면 맥락. 독립 출처 수와 근거 원문 문장(최대 4개)도 함께 기록<br><b>Claim 심사:</b> 근거 강도 · 출처 다양성 · 직접성을 점수화하고 반대 근거 · 과장은 감점해 채택 / 보류 / 기각<br><b>리포트 작성:</b> 채택된 Claim만으로 동향을 쓰고, LLM이 다듬은 문장은 근거와 다시 대조</td><td>심사는 LLM이 아닌 계산식이라 같은 입력이면 같은 결과. 근거에 없는 숫자 · 단정 표현은 검수 단계에서 차단</td><td><b>Claim:</b> “Hyperscaler의 데이터센터 투자 확대로 HBM 공급 부족이 심화되고 있다”<br>· 지지 Signal 3건(독립 출처 2곳) → 채택<br>· 반대 근거가 더 많은 Claim → 보류</td></tr>
+      <tr><td>⑤ Deep Report</td><td>앞으로의 전망을 여러 개 세우고 둘씩 토론시켜 검증한 뒤, 사업 영향 → 시사점 → 전략 대안 3개를 도출</td><td>토론을 동시에 진행해 20분 → 3~5분(설계 추정치). 대안에 순위 · 추천은 붙이지 않음</td><td>주 전망 “HBM 공급 병목이 지속된다” vs 대안 전망 “증설로 병목이 완화된다” → 토론으로 관계 확정 → 당사 영향 · 시사점 · 전략 대안 3개</td></tr>
+      <tr><td>⑥ 저장 · 발행</td><td><b>출처 원문 연결:</b> Claim마다 근거 Signal의 출처 원문 문장(청크 속 위치까지 기록된 문장)을 대표 근거로 최대 2개 골라 붙임 — 주제와 관련된 단어가 많은 문장을 우선, 법률 · 공시 상투 문구는 제외<br><b>리포트 작성:</b> 리포트 목차에 맞춰 Claim과 대표 원문을 배치하고, LLM이 이를 자연스러운 문장으로 다듬음. 문장 끝에 판단 [C] · 원문 근거 [E] · 관찰 포인트 [W] 인용을 붙임<br><b>검증 후 발행:</b> 다듬은 문장에 원문에 없던 숫자 · 새 주장 · 순위/추천 표현이 생기거나 인용이 바뀌면 고쳐 쓰고, 통과한 리포트만 Oracle에 저장 · 제공</td><td>LLM은 인용을 직접 만들지 못하고 정해진 원문만 쓰므로, 리포트의 모든 판단이 출처 원문까지 추적됨. 같은 주제 · 같은 Signal로 재실행하면 기존 결과 재사용</td><td>“Hyperscaler의 데이터센터 투자 확대로 HBM 공급 부족이 심화되고 있다 [C1]”<br>[E1] “…HBM capacity is sold out for 2026…” — 출처 문서 · 해당 문장</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">③~⑥은 31개 처리 단계(노드)로 구성된 GAIA API 기반 Agent가 수행하며, LLM은 GLM-5.3-Flash와 Qwen3.6 계열 모델 두 가지를 사용했습니다. 예시는 이해를 돕기 위해 단순화한 것입니다.</p>
 
-  <div class="three" style="margin-top:24px">
-    <div class="feat"><h4>결정론 Claim 판정</h4><ul>
-      <li>지지 강도 · 출처 다양성 · 직접성 · 합의 가중합에 반대 · 회의 · 과장 감쇠 적용</li>
-      <li>accepted / uncertain / rejected 3단계 판정</li></ul></div>
-    <div class="feat"><h4>문장 단위 근거 검증</h4><ul>
-      <li>근거 밖 수치 · 방향 · 확신도 상향을 규칙으로 먼저 차단</li>
-      <li>LLM judge가 4개 조건을 boolean 판정, 거부 시 repair</li></ul></div>
-    <div class="feat"><h4>재현 · 멱등 실행</h4><ul>
-      <li>입력 · 실행 fingerprint(sha256)로 실행 식별, 한 트랜잭션 저장</li>
-      <li>재실행 시 기존 run 채택, fingerprint 충돌은 거부</li></ul></div>
-  </div>
-</section>
+  <h3>2) 리포트 7종</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>계열</th><th>유형</th><th>다루는 내용</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4">Brief Report<br><small style="font-weight:500">시장 동향 4종</small></td><td><b>공통 표준</b></td><td>주요 현황 · 이슈 · 시사점</td></tr>
+      <tr><td style="font-weight:400;white-space:normal"><b>기업분석</b></td><td>경영전략 · 투자 로드맵, 재무 · 생산 현황, 경쟁구도</td></tr>
+      <tr><td style="font-weight:400;white-space:normal"><b>기술동향</b></td><td>기술 성숙도, 개발동향 · 표준화, 파급효과</td></tr>
+      <tr><td style="font-weight:400;white-space:normal"><b>시장조사</b></td><td>시장 규모 · 성장전망, 수급 · 가격 동향, 규제</td></tr>
+      <tr><td rowspan="3">Deep Report<br><small style="font-weight:500">전망 · 전략 3종</small></td><td><b>이슈 진단 및 전망</b></td><td>현황진단 → 변화 요인 → 전망 → 당사 영향 → 제안</td></tr>
+      <tr><td style="font-weight:400;white-space:normal"><b>전략옵션 비교</b></td><td>전망과 당사 영향을 바탕으로 전략 옵션 비교</td></tr>
+      <tr><td style="font-weight:400;white-space:normal"><b>생태계 경쟁 구도 전망</b></td><td>기업 간 관계 정리 → 전망 → 당사 영향 → 제안</td></tr>
+    </tbody>
+  </table></div>
 
-<section id="decision">
-  <h2><span class="num">04</span>Decision Agent · 리포트 자동 생성</h2>
-  <h3>1) Decision Graph · 전망 생성 → 쌍별 토론 → 전략 대안</h3>
-  <div class="flow arrows">
-    <div class="step"><div class="t">전망 생성</div><div class="d">gen_outlooks → gen_axes → gen_gaps → gen_relations → assemble<br>단계별 검증, 실패 시 repair</div></div>
-    <div class="step"><div class="t">Phase B 토론</div><div class="d">prepare_debate → Send fan-out → run_pair × N(N−1) → reduce_pairs → run_moderator<br>쌍마다 7개 lens 판정 후 사회자가 관계 확정</div></div>
-    <div class="step"><div class="t">Decision Tail <small>결정론</small></div><div class="d">run_downstream(최종 관계 그래프) → assess_impact(Impact) → derive_implications(Implication) → build_strategic_alternatives(전략 대안 × 3)<br>순위 · 추천 표현 금지</div></div>
-  </div>
-
-  <div class="two" style="margin-top:24px">
-    <div class="feat">
-      <h4>토론 lens 7종</h4>
-      <p><b>LLM 적용:</b> causal_sufficiency · constraint · horizon · metric_observability<br>
-      <b>LLM 금지 · 결정론:</b> evidence_quality · confidence_leakage · counterclaim</p>
-      <p style="margin-top:8px"><b>관계 7종:</b> supports · weakens · contradicts · depends_on · can_coexist_with · requires_gap_resolution · future_recheck</p>
-    </div>
-    <div class="kpi" style="background:var(--blue-tint)">
-      <div class="v">20분 → 3~5분</div>
-      <div class="l">lens 판정 구간 단축</div>
-      <div class="s">쌍별 Send fan-out 병렬 토론</div>
-    </div>
-  </div>
-
-  <h3>2) 리포트 생성</h3>
-  <div class="two">
-    <div>
-      <div class="feat" style="margin-bottom:14px"><h4>Sensing 리포트 4종</h4><p>standard · company · technology · market</p></div>
-      <div class="feat"><h4>Composite 리포트 3종</h4><p>issue-outlook · strategy-options · ecosystem</p></div>
-    </div>
-    <div>
-      <div class="flow" style="grid-auto-flow:row;grid-template-columns:1fr">
-        <div class="step"><div class="t">① result package</div><div class="d">sha256 digest</div></div>
-        <div class="step"><div class="t">② 규칙 초안 · 인용 바인딩</div></div>
-        <div class="step"><div class="t">③ LLM 문장화 <small class="llm">strict JSON</small></div></div>
-        <div class="step"><div class="t">④ 경계 검증 → repair → 규칙 문장</div></div>
-        <div class="step"><div class="t">⑤ preservation gate 통과 시 서빙</div></div>
-      </div>
-    </div>
-  </div>
+  <h3>3) 품질 검증 · Golden Set</h3>
+  <ul class="list">
+    <li>현업 담당자가 <b>20개 주제</b>를 지정하고 주제별 기준 답변(Golden Set)을 작성</li>
+    <li>Agent가 생성한 리포트를 Golden Set과 비교해 품질을 검증하고, 차이가 나는 부분을 개선</li>
+  </ul>
 </section>
 
 </div>
@@ -205,6 +306,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=20261220f"></script>
 </body>
 </html>

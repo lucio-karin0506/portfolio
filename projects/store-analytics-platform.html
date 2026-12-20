@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>식음료 프랜차이즈 상권 기반 마케팅 플래닝 플랫폼 구축 | 윤세영</title>
+  <title>스타벅스코리아 상권 기반 마케팅 플래닝 플랫폼 구축 | 윤세영</title>
   <meta name="description" content="점포 적자 예측, 방문 고객 지표, 공통고객·임팩트 분석, 신규점 매출 예측, Kubeflow 파이프라인">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
 </head>
-<body>
+<body class="theme-starbucks">
 <nav class="nav" aria-label="주요 메뉴">
   <div class="container">
     <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
@@ -28,7 +28,7 @@
   <div class="container">
     <a class="back" href="../index.html#projects">← Career Project</a>
     <p class="eyebrow">Career Project</p>
-    <h1>식음료 프랜차이즈 상권 기반 마케팅 플래닝 플랫폼 구축</h1>
+    <h1>스타벅스코리아 상권 기반 마케팅 플래닝 플랫폼 구축</h1>
     <dl class="p-meta">
       <div><dt>기간</dt><dd>2022.06 ~ 2024.01 (1년 8개월)</dd></div>
       <div><dt>수행 기관</dt><dd>골든플래닛</dd></div>
@@ -36,7 +36,7 @@
       <div><dt>핵심 성과</dt><dd>매장 관리 효율화 · 신규 입점 절차 간소화</dd></div>
     </dl>
     <div class="toc">
-      <a href="#intro">0. Intro</a><a href="#deficit">1. 점포 적자 예측</a><a href="#customer">2. 방문 고객 지표</a><a href="#common">3. 공통고객 분석</a><a href="#impact">4. 임팩트 분석</a><a href="#newstore">5. 신규점 매출 예측</a><a href="#pipeline">6. 분석 파이프라인</a>
+      <a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#deficit">2. 점포 적자 예측</a><a href="#customer">3. 방문 고객 지표</a><a href="#common">4. 공통고객 분석</a><a href="#impact">5. 임팩트 분석</a><a href="#newstore">6. 신규점 매출 예측</a><a href="#pipeline">7. 분석 파이프라인</a>
     </div>
   </div>
 </header>
@@ -49,6 +49,7 @@
   <h2><span class="num">00</span>Intro</h2>
   <h3>1) 추진 배경 및 목적</h3>
   <ul class="list">
+    <li><strong>목적:</strong> 전국 점포 데이터와 상권 · 외부 데이터를 한곳에 모아, 점포 진단 · 재투자 · 신규 입점을 데이터로 판단할 수 있는 상권 기반 분석 플랫폼 구축</li>
     <li>급격한 사업 성장과 점포 데이터 증가로, 정확한 경영 정보를 적시에 얻을 플랫폼 부재</li>
     <li>2022년 사업 초반 당시 1,600개 이상 점포 운영 중 — 개·폐점과 재투자에 대한 체계적인 데이터 기반 의사결정 필요</li>
     <li>전사 및 외부 정보를 일원화해 관리하고 상권 기반 데이터 분석이 가능한 GIS 기반 분석 플랫폼 필요성 대두</li>
@@ -76,9 +77,29 @@
   </div>
 </section>
 
+<section id="work">
+  <h2><span class="num">01</span>담당 업무 및 성과</h2>
+  <h3>1) 핵심 성과</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">c-index 0.79</div><div class="l">점포 적자 예측 성능</div><div class="s">위험 순서를 맞힌 비율 · 재투자 · 폐점 대상 파악 지원</div></div>
+    <div class="kpi"><div class="v">MAPE 11%</div><div class="l">신규점 순매출 예측 오차</div><div class="s">AutoML(23%) 대비 오차 절반 이하</div></div>
+    <div class="kpi"><div class="v">30초 → 5초</div><div class="l">신규점 예상 매출 도출 시간</div><div class="s">외부 데이터 중간 집계 마트 구축</div></div>
+    <div class="kpi"><div class="v">8개</div><div class="l">모델 생성 · 배포 파이프라인</div><div class="s">분석 주제별 자동 실행 환경 구축</div></div>
+  </div>
+  <h3>2) 담당 업무</h3>
+  <ul class="list">
+    <li><strong>점포 적자 예측:</strong> 개점 이후 시점별 적자 발생 확률을 추정하는 생존 분석 모델(Random Survival Forest)로 점포별 위험 점수(1~10점)를 산출, c-index 약 <b>0.79</b>로 재투자 · 폐점 대상 점포 파악 지원</li>
+    <li><strong>방문 고객 지표 개발:</strong> 전사 단위로만 있던 고객 충성도를 점포 단위 방문 현황 · 관심도 지표로 개발해 점포별 마케팅 전략 수립 지원</li>
+    <li><strong>공통 고객 분석:</strong> 같은 상권 내 점포들이 공유하는 방문 고객과 그 매출 비중을 산출해, 점포 간 매출 잠식이 큰 ‘포화 상권’을 정의</li>
+    <li><strong>임팩트 분석:</strong> Causal Impact로 개점 · 폐점 · 리모델링 · 이전이 주변 점포 매출에 준 영향을 정량화해 리뉴얼 · 재투자 의사결정 지원</li>
+    <li><strong>신규점 진출 매출 예측:</strong> 입점 후보지의 상권 · 외부 데이터로 개점 후 3개월 매출을 예측하는 LightGBM 모델 개발 (순매출 MAPE <b>11%</b>), 외부 데이터 중간 집계 마트로 예측 시간 <b>30초 → 5초</b> 단축</li>
+    <li><strong>분석 파이프라인 구축:</strong> Docker · Kubeflow · Vertex AI 기반으로 분석 주제별 모델 생성 · 예측 값 배포 파이프라인 <b>8개</b>와 외부 데이터 집계 파이프라인 1개 구축</li>
+  </ul>
+</section>
+
 <!-- 1 -->
 <section id="deficit">
-  <h2><span class="num">01</span>점포 적자 예측 모델 개발</h2>
+  <h2><span class="num">02</span>점포 적자 예측 모델 개발</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -120,7 +141,7 @@
 
 <!-- 2 -->
 <section id="customer">
-  <h2><span class="num">02</span>방문 고객 지표 개발</h2>
+  <h2><span class="num">03</span>방문 고객 지표 개발</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -184,7 +205,7 @@
 
 <!-- 3 -->
 <section id="common">
-  <h2><span class="num">03</span>공통 고객 분석</h2>
+  <h2><span class="num">04</span>공통 고객 분석</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -226,7 +247,7 @@
 
 <!-- 4 -->
 <section id="impact">
-  <h2><span class="num">04</span>임팩트 분석</h2>
+  <h2><span class="num">05</span>임팩트 분석</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -284,7 +305,7 @@
 
 <!-- 5 -->
 <section id="newstore">
-  <h2><span class="num">05</span>신규점 진출 매출 예측</h2>
+  <h2><span class="num">06</span>신규점 진출 매출 예측</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -354,7 +375,7 @@
 
 <!-- 6 -->
 <section id="pipeline">
-  <h2><span class="num">06</span>분석 파이프라인 구축</h2>
+  <h2><span class="num">07</span>분석 파이프라인 구축</h2>
   <div class="two">
     <div>
       <h3>1) 추진 배경 및 목적</h3>
@@ -390,11 +411,11 @@
 </div>
 <div class="container">
   <nav class="pager" aria-label="프로젝트 이동">
-    <a href="demand-forecast.html"><small>← 이전</small>글로벌 전자기업 AI 수요예측</a>
+    <a href="demand-forecast.html"><small>← 이전</small>삼성전자 AI 수요예측</a>
     <a class="next" href="trading-system.html"><small>다음 →</small>금융 거래 전략 시스템</a>
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=20261220f"></script>
 </body>
 </html>

@@ -29,6 +29,40 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
+  // ----- Projects dropdown (실무 / 연구 프로젝트) -----
+  var projLink = document.querySelector('.nav-links a[href$="#projects"]');
+  if (projLink) {
+    var home = projLink.getAttribute('href').replace('#projects', ''); // '' on index, '../index.html' on detail pages
+    var dir = home ? '' : 'projects/';
+    var groups = [
+      { label: '실무 프로젝트', hash: '#projects', items: [
+        ['market-intelligence.html', 'SK Hynix Market Intelligence', 'theme-sk'],
+        ['dsai-agent.html', '본사 AI Agent 솔루션(DSAI)', ''],
+        ['demand-forecast.html', '삼성전자 수요예측 모델', 'theme-samsung'],
+        ['store-analytics-platform.html', '스타벅스코리아 마케팅 플래닝 플랫폼', 'theme-starbucks'],
+        ['trading-system.html', '시퀀스 레이블러 · 금융 거래 전략 시스템', 'theme-datastudio']
+      ] },
+      { label: '연구 프로젝트', hash: '#research', items: [
+        ['realestate-news.html', '부동산 뉴스 토픽 · 감성 트렌드 분석', 'theme-news'],
+        ['apt-anomaly.html', '아파트 매매 거래량 이상탐지', 'theme-anomaly']
+      ] }
+    ];
+    var here = location.pathname.split('/').pop();
+    var html = groups.map(function (g) {
+      return '<div class="subnav-group"><a class="subnav-head" href="' + home + g.hash + '">' + g.label + '</a>' +
+        g.items.map(function (it) {
+          return '<a class="subnav-item' + (it[2] ? ' ' + it[2] : '') + (it[0] === here ? ' current' : '') + '" href="' + dir + it[0] + '">' + it[1] + '</a>';
+        }).join('') + '</div>';
+    }).join('');
+    var li = projLink.parentNode;
+    li.classList.add('has-sub');
+    projLink.setAttribute('aria-haspopup', 'true');
+    var sub = document.createElement('div');
+    sub.className = 'subnav';
+    sub.innerHTML = '<div class="subnav-inner">' + html + '</div>';
+    li.appendChild(sub);
+  }
+
   // ----- Reveal on scroll -----
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -38,6 +72,64 @@
     reveals.forEach(function (el) { ro.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ----- Collapsible sections on project detail pages (collapsed by default) -----
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.p-body section'));
+  function setOpen(sec, open) {
+    sec.classList.toggle('open', open);
+    var btn = sec.querySelector('.sec-toggle');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  secs.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (!h2) return;
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+    body.id = sec.id + '-body';
+    while (h2.nextSibling) body.appendChild(h2.nextSibling);
+    sec.appendChild(body);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-toggle';
+    btn.setAttribute('aria-controls', body.id);
+    while (h2.firstChild) btn.appendChild(h2.firstChild);
+    var chev = document.createElement('span');
+    chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); chev.textContent = '▾';
+    btn.appendChild(chev);
+    h2.appendChild(btn);
+    btn.addEventListener('click', function () { setOpen(sec, !sec.classList.contains('open')); syncAll(); });
+    setOpen(sec, false);
+  });
+  // TOC links open their section; add an expand/collapse-all control
+  var toc = document.querySelector('.toc');
+  var allBtn = null;
+  function syncAll() {
+    if (!allBtn) return;
+    var allOpen = secs.length && secs.every(function (s) { return s.classList.contains('open'); });
+    allBtn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+  }
+  if (toc && secs.length) {
+    toc.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec) { setOpen(sec, true); syncAll(); }
+    });
+    allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'toc-all';
+    allBtn.addEventListener('click', function () {
+      var open = !secs.every(function (s) { return s.classList.contains('open'); });
+      secs.forEach(function (s) { setOpen(s, open); });
+      syncAll();
+    });
+    toc.insertBefore(allBtn, toc.firstChild);
+    syncAll();
+  }
+  if (location.hash) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'SECTION') { setOpen(target, true); syncAll(); target.scrollIntoView(); }
   }
 
   // ----- Skill level dots -----
@@ -102,7 +194,7 @@
         var b = el('div', 'bar');
         var h = ((v - (spec.min || 0)) / max) * 100;
         b.style.height = Math.max(h, 1) + '%';
-        b.style.background = (spec.highlight != null && spec.highlight === i) ? '#006fff' : s.color;
+        b.style.background = (spec.highlight != null && spec.highlight === i) ? 'var(--blue)' : s.color;
         b.title = lab + (spec.series.length > 1 ? ' · ' + s.name : '') + ': ' + fmt(v, spec.fmt, spec.unit);
         b.appendChild(el('span', 'val', fmt(v, spec.fmt, spec.unit)));
         g.appendChild(b);
@@ -122,7 +214,7 @@
       row.appendChild(el('div', 'lab', lab));
       var tr = el('div', 'track'); var f = el('div', 'fill');
       f.style.width = (s.values[i] / max * 100) + '%';
-      f.style.background = (spec.highlight != null && spec.highlight === i) ? '#006fff' : s.color;
+      f.style.background = (spec.highlight != null && spec.highlight === i) ? 'var(--blue)' : s.color;
       tr.appendChild(f); row.appendChild(tr);
       row.appendChild(el('div', 'val', fmt(s.values[i], spec.fmt, spec.unit)));
       wrap.appendChild(row);
