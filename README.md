@@ -1,42 +1,34 @@
-# Seyoung Yoon · Data Scientist Portfolio
+# 윤세영 · Data Scientist Portfolio
 
-예측 모델링에서 LLM 기반 AI Agent까지 — 데이터 과학자 윤세영의 포트폴리오 웹사이트입니다.
+예측 모델링에서 LLM 기반 AI Agent까지, 데이터 과학자 윤세영의 포트폴리오입니다.
 
-## 구성
+🔗 **https://lucio-karin0506.github.io/portfolio/**
 
-```
-index.html                  # 메인: About · Career · Skills · Projects · Research · Contact
-projects/
-  market-intelligence.html          # 반도체 시장 Market Intelligence 시스템 구축
-  dsai-agent.html           # 본사 AI Agent 솔루션(DSAI) 설계 및 개발
-  demand-forecast.html       # 글로벌 전자기업 AI 기반 수요예측 모델 개발 및 고도화
-  store-analytics-platform.html   # 식음료 프랜차이즈 상권 기반 마케팅 플래닝 플랫폼 구축
-  trading-system.html       # 시퀀스 레이블러 및 금융 거래 전략 시스템 개발
-  realestate-news.html      # 서울 권역별 부동산 뉴스 토픽·감성 트렌드 분석 (1저자 논문)
-  apt-anomaly.html          # 서울시 아파트 매매 거래량 이상탐지 (석사 학위논문)
-assets/
-  css/style.css
-  js/main.js                # 모바일 메뉴, 스크롤 애니메이션, 차트 렌더링(외부 라이브러리 없음)
-  img/
-```
+## 목차
 
-빌드 도구 없이 순수 HTML/CSS/JS로 동작합니다.
+1. **About Me**
+   - 창업을 통해 데이터 분석에 대한 열정 발견
+   - 지속적인 배움을 추구하는 데이터 과학자
+   - 예측 모델링에서 LLM 기반 AI Agent까지
+2. **Career**
+   - 경력: 디에스이트레이드 Manager (재직 중), 골든플래닛 Junior Manager, 데이터스튜디오 사원
+   - 학력: 서강대학교 AI·SW대학원 데이터사이언스/인공지능학과, 한국공학대학교 소프트웨어전공
+   - 수상: 한국컴퓨터종합학술대회 학사 논문 등재, 빅데이터 AI 융합 개발자 양성 과정 장려상
+   - 자격: SQLD, 정보처리기사, ADsP
+3. **Skills**
+   - Python · SQL / ML·DL / LLM·AI Agent / Vector·Graph DB / Cloud·Database / MLOps
+4. **Career Project**
+   - 반도체 시장 Market Intelligence 시스템 구축
+   - 본사 AI Agent 솔루션(DSAI) 설계 및 개발
+   - 글로벌 전자기업 AI 기반 수요예측 모델 개발 및 고도화
+   - 식음료 프랜차이즈 상권 기반 마케팅 플래닝 플랫폼 구축
+   - 시퀀스 레이블러 및 금융 거래 전략 시스템 개발
+5. **Research Project**
+   - 서울 권역별 부동산 뉴스 토픽·감성 트렌드 분석 (1저자 논문)
+   - 서울시 아파트 매매 거래량 이상탐지 (석사 학위논문)
 
-## 로컬 미리보기
+## Contact
 
-```bash
-python -m http.server 8000
-# http://localhost:8000
-```
-
-## GitHub Pages 배포
-
-- 저장소: https://github.com/lucio-karin0506/portfolio
-- 사이트 주소: https://lucio-karin0506.github.io/portfolio/
-
-저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 지정하면 `main`에 push할 때마다 자동으로 배포됩니다. 모든 경로가 상대 경로라 `/portfolio/` 하위 주소에서도 그대로 동작합니다.
-
-## 차트 데이터 수정
-
-각 프로젝트 페이지의 `<div class="chart">` 안 JSON(`labels`, `series`, `fmt`)을 고치면 차트가 바뀝니다.
-`data-type`: `col`(세로 막대) · `hbar`(가로 막대) · `stack`(100% 누적 가로 막대)
+- E-mail: syy258577@gmail.com
+- Resume: https://lucio.oopy.io
+- LinkedIn: http://www.linkedin.com/in/se-young-yoon-1545b0239
