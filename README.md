@@ -31,18 +31,10 @@ python -m http.server 8000
 
 ## GitHub Pages 배포
 
-1. GitHub에서 저장소 생성 (예: `lucio-karin0506.github.io` → `https://lucio-karin0506.github.io/` 주소로 바로 열림)
-2. 이 폴더에서:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Initial portfolio site"
-   git remote add origin https://github.com/lucio-karin0506/lucio-karin0506.github.io.git
-   git push -u origin main
-   ```
-3. 저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 지정
+- 저장소: https://github.com/lucio-karin0506/portfolio
+- 사이트 주소: https://lucio-karin0506.github.io/portfolio/
 
-다른 이름의 저장소(예: `portfolio`)를 쓰면 주소는 `https://lucio-karin0506.github.io/portfolio/`가 됩니다. 모든 경로가 상대 경로라 그대로 동작합니다.
+저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 지정하면 `main`에 push할 때마다 자동으로 배포됩니다. 모든 경로가 상대 경로라 `/portfolio/` 하위 주소에서도 그대로 동작합니다.
 
 ## 차트 데이터 수정
 
