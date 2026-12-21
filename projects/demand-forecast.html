@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>삼성전자 AI 기반 수요예측 모델 개발 및 고도화 | 윤세영</title>
-  <meta name="description" content="글로벌 약 70개 법인 SKU 단위 수요예측 및 프로모션 LIFT 모델 개발">
+  <meta name="description" content="글로벌 약 70개 법인의 모바일·TV·냉장고·세탁기 SKU 단위 수요예측과 프로모션 LIFT 모델 개발">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
@@ -35,7 +35,7 @@
       <div><dt>담당 역할</dt><dd>수요예측 로직 고도화, LIFT 모델 개발</dd></div>
       <div><dt>핵심 성과</dt><dd>SKU 수요예측 · 프로모션 시뮬레이션</dd></div>
     </dl>
-    <div class="toc"><a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a></div>
+    <div class="toc"><a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#tech">2. 기술 요소 상세</a><a href="#terms">3. 주요 용어</a></div>
   </div>
 </header>
 
@@ -44,31 +44,47 @@
 
 <section id="intro">
   <h2><span class="num">00</span>Intro</h2>
+  <p class="callout"><b>한 줄 요약</b> · 전 세계 약 70개 삼성전자 법인이 모바일·TV·냉장고·세탁기를 <b>앞으로 몇 주 동안 몇 대 팔지</b> 제품 모델(SKU) 단위로 예측하고, <b>할인·행사가 판매를 얼마나 끌어올리는지</b> 숫자로 계산하는 모델을 만들고 개선했습니다.</p>
+
   <h3>1) 추진 배경 및 목적</h3>
   <ul class="list">
-    <li>글로벌 약 70개 법인·4대 제품군의 판매 특성과 제품 생애주기를 고려한 SKU 단위 수요예측 모델 고도화</li>
-    <li>수요예측과 프로모션 효과 시뮬레이션으로 재고 관리와 판매 전략 수립 지원</li>
+    <li><b>대상:</b> 글로벌 약 70개 법인의 4대 제품군, 즉 <b>MOBILE</b>(스마트폰), <b>TV</b>, <b>REF</b>(냉장고), <b>LAUNDRY</b>(세탁기)</li>
+    <li><b>단기 재고 관리:</b> 제품 모델(SKU) 단위의 단기 판매량을 예측해, 가까운 기간의 생산·재고 계획(Short Term Demand Plan)을 세우는 데 씁니다.</li>
+    <li><b>생애주기별 예측:</b> 같은 제품도 출시 직후(도입기), 잘 팔리는 시기(성숙기), 단종을 앞둔 시기(단종기)에 판매 흐름이 다릅니다. 구간별로 예측값을 따로 제공해 시기에 맞는 재고 관리를 돕습니다.</li>
+    <li><b>프로모션 효과 계산:</b> 성숙기 제품의 할인·행사가 판매를 얼마나 늘렸는지 LIFT로 수치화해, 행사를 열면 판매가 얼마나 늘지 미리 계산해 보는 시뮬레이션에 씁니다.</li>
   </ul>
+
+  <h3 style="margin-top:32px">2) 전체 흐름 한눈에 보기</h3>
+  <div class="flow arrows">
+    <div class="step"><div class="t">판매·프로모션 데이터</div><div class="d">법인별·SKU별 판매 실적과 행사 이력을 PySpark로 정리</div></div>
+    <div class="step"><div class="t">제품군 묶기</div><div class="d">판매 패턴이 비슷한 제품끼리 회귀 결정트리로 그룹화</div></div>
+    <div class="step"><div class="t">기본 수요량 분리</div><div class="d">실제 판매에서 행사 효과를 걷어낸 ‘평소 판매량’(Basic Sellout) 산출</div></div>
+    <div class="step"><div class="t">수요 예측</div><div class="d">평소 판매량의 미래 값을 ARIMA·SARIMA로 예측</div></div>
+    <div class="step"><div class="t">행사 효과 더하기</div><div class="d">Weibull 곡선으로 추정한 LIFT로 행사 시 판매량 시뮬레이션</div></div>
+    <div class="step"><div class="t">평가·운영</div><div class="d">정확도·달성률로 법인·제품군별 성능 점검, 매주 자동 실행</div></div>
+  </div>
+
   <div class="two" style="margin-top:32px">
     <div>
-      <h3>2) 분석 항목</h3>
+      <h3>3) 분석 항목</h3>
       <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>분석 항목</th><th>방법론</th></tr></thead>
+        <thead><tr><th>분석 항목</th><th>방법론</th><th>왜 필요한가</th></tr></thead>
         <tbody>
-          <tr><td>제품군 클러스터링</td><td>회귀 결정트리 (Regression Tree)</td></tr>
-          <tr><td>시계열 수요예측</td><td>ARIMA</td></tr>
-          <tr><td>기본 수요량 산출</td><td>PySpark 기반 Basic Sellout 로직</td></tr>
-          <tr><td>프로모션 효과 (LIFT)</td><td>Weibull Curve Fitting</td></tr>
-          <tr><td>성능 평가</td><td>법인·제품군별 정확도 / 달성률</td></tr>
+          <tr><td>제품군 클러스터링</td><td>회귀 결정트리</td><td>제품마다 판매 패턴이 달라 하나의 방식으로 예측하면 오차가 큼</td></tr>
+          <tr><td>시계열 수요예측</td><td>ARIMA · SARIMA</td><td>과거 판매 흐름과 계절성으로 미래 판매량 추정</td></tr>
+          <tr><td>기본 수요량 산출</td><td>PySpark 기반 Basic Sellout</td><td>행사로 부풀려진 판매를 그대로 학습하면 평소 수요를 과대 예측함</td></tr>
+          <tr><td>프로모션 효과 (LIFT)</td><td>Weibull Curve Fitting</td><td>행사 기간 판매가 오르고 줄어드는 모양을 수식으로 표현</td></tr>
+          <tr><td>성능 평가</td><td>정확도 · 달성률 · 모니터링</td><td>법인·제품군별로 어디서 예측이 빗나가는지 확인</td></tr>
         </tbody>
       </table></div>
     </div>
     <div>
-      <h3>3) 사용 기술</h3>
+      <h3>4) 사용 기술</h3>
       <dl class="stack">
         <div><dt>Language</dt><dd>Python, SQL</dd></div>
         <div><dt>Data Processing</dt><dd>Pandas, NumPy, PySpark</dd></div>
-        <div><dt>Modeling</dt><dd>Regression Tree, ARIMA, Weibull Curve Fitting</dd></div>
+        <div><dt>Modeling</dt><dd>Scikit-learn (Regression Tree), ARIMA, SARIMA, Weibull Curve Fitting</dd></div>
+        <div><dt>Cloud</dt><dd>AWS</dd></div>
       </dl>
     </div>
   </div>
@@ -78,8 +94,9 @@
   <h2><span class="num">01</span>담당 업무 및 성과</h2>
   <h3>1) 핵심 성과</h3>
   <div class="kpis">
-    <div class="kpi"><div class="v">약 70개 법인</div><div class="l">SKU 단위 수요예측</div><div class="s">4대 제품군 대상 재고 관리 의사결정 지원</div></div>
-    <div class="kpi"><div class="v">LIFT</div><div class="l">프로모션 효과 시뮬레이션</div><div class="s">제품 생애주기별 수요예측으로 판매 전략 수립 지원</div></div>
+    <div class="kpi"><div class="v">약 70개 법인</div><div class="l">SKU 단위 수요예측</div><div class="s">MOBILE·TV·REF·LAUNDRY 4대 제품군 대상 재고 관리 의사결정 지원</div></div>
+    <div class="kpi"><div class="v">3개 구간</div><div class="l">생애주기별 예측</div><div class="s">도입기·성숙기·단종기 구간별 예측값 제공</div></div>
+    <div class="kpi"><div class="v">LIFT</div><div class="l">프로모션 효과 시뮬레이션</div><div class="s">성숙기 제품의 행사 효과를 수치화해 판매 전략 수립 지원</div></div>
   </div>
   <h3>2) 담당 업무</h3>
   <div class="flow arrows">
@@ -88,6 +105,126 @@
     <div class="step"><div class="t">③ LIFT 모델</div><div class="d">Weibull Curve 기반 프로모션 반등 효과(Lift) 추정 모델 개발 및 고도화</div></div>
     <div class="step"><div class="t">④ 평가 · 운영</div><div class="d">법인·제품군별 정확도와 달성률 평가 지표 개발, 주간 배치 자동화와 운영 이관 체계 구축</div></div>
   </div>
+</section>
+
+<section id="tech">
+  <h2><span class="num">02</span>기술 요소 상세</h2>
+  <p class="note">각 기술이 무엇이고 이 프로젝트에서 어떤 역할을 했는지 정리했습니다. 원리 설명은 해당 기법의 일반적인 내용이며, 예시의 숫자는 이해를 돕기 위한 가상의 값입니다.</p>
+
+  <h3>1) 제품군 클러스터링 · 회귀 결정트리 (Regression Tree)</h3>
+  <div class="two">
+    <div class="feat">
+      <h4>어떤 기법인가</h4>
+      <ul>
+        <li>“출시 후 몇 주째인가?”, “가격대가 얼마인가?” 같은 질문을 차례로 던져 데이터를 둘씩 나누는 나무 모양 모델입니다.</li>
+        <li>나눌 때마다 각 그룹 안의 판매량이 최대한 비슷해지도록 기준을 고릅니다.</li>
+        <li>마지막에 남은 잎(leaf) 하나하나가 <b>판매 패턴이 비슷한 제품 그룹</b>이 됩니다.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h4>이 프로젝트에서의 역할</h4>
+      <ul>
+        <li>제품별 판매 패턴과 생애주기 특성을 반영해 제품을 그룹으로 묶었습니다.</li>
+        <li>나누는 기준이 “이 질문으로 갈렸다”는 형태로 남기 때문에, 현업 담당자에게 왜 이 그룹인지 설명하기 쉽습니다.</li>
+        <li><small>예시: ‘출시 8주 이내 + 프리미엄 가격대’ 제품은 초반 판매가 몰리는 그룹으로 묶임</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">2) 시계열 수요예측 · ARIMA / SARIMA</h3>
+  <div class="two">
+    <div class="feat">
+      <h4>어떤 기법인가</h4>
+      <ul>
+        <li><b>ARIMA</b>는 과거 판매량의 흐름(AR), 판매 추세를 없애고 변화량만 보는 처리(I), 과거 예측 오차(MA) 세 가지를 조합해 다음 값을 예측하는 통계 모델입니다.</li>
+        <li><b>SARIMA</b>는 여기에 계절성(S)을 더해, 매년 연말·명절처럼 일정 주기로 반복되는 판매 증가를 반영합니다.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h4>이 프로젝트에서의 역할</h4>
+      <ul>
+        <li>행사 효과를 걷어낸 기본 수요량(Basic Sellout)의 미래 값을 예측하는 데 썼습니다.</li>
+        <li>제품군 클러스터링 결과를 반영해 그룹 특성에 맞게 예측 로직을 고도화했습니다.</li>
+        <li><small>예시: 매년 11월 할인 시즌에 판매가 늘던 TV는 SARIMA가 그 주기를 학습해 올해 11월 증가분을 미리 반영</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">3) 기본 수요량 산출 · Basic Sellout (PySpark)</h3>
+  <div class="two">
+    <div class="feat">
+      <h4>어떤 개념인가</h4>
+      <ul>
+        <li><b>Sell-out</b>은 매장이 실제 소비자에게 판 수량입니다. 공장에서 매장으로 넘긴 수량(Sell-in)과 구분합니다.</li>
+        <li><b>Basic Sellout</b>은 그중에서 행사·할인으로 늘어난 몫을 빼고 남은 <b>‘행사가 없었다면 팔렸을 평소 판매량’</b>입니다.</li>
+        <li>행사로 튄 판매를 그대로 학습하면 평소 수요를 과대 예측하기 때문에, 예측 전에 이 둘을 분리합니다.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h4>이 프로젝트에서의 역할</h4>
+      <ul>
+        <li>약 70개 법인 × 다수 SKU의 판매·행사 데이터를 다뤄야 해서, 여러 서버에 나눠 처리하는 PySpark로 프로모션 데이터 파이프라인을 만들었습니다.</li>
+        <li>이 파이프라인에서 프로모션 영향을 분리한 기본 수요량 산출 로직을 개발했습니다.</li>
+        <li><small>예시: 할인 주간에 150대가 팔린 냉장고의 평소 판매량이 100대라면, 100대는 Basic Sellout, 50대는 행사 효과</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">4) 프로모션 효과 · LIFT와 Weibull Curve Fitting</h3>
+  <div class="two">
+    <div class="feat">
+      <h4>어떤 기법인가</h4>
+      <ul>
+        <li><b>LIFT</b>는 행사 기간 판매가 평소 판매(Basic Sellout)보다 몇 배 늘었는지를 나타냅니다. 위 예시라면 150 ÷ 100 = <b>1.5배(+50%)</b>입니다.</li>
+        <li><b>Weibull 곡선</b>은 모양을 정하는 값 두 개(형태·크기)만 바꿔도 ‘빠르게 올랐다가 서서히 줄어드는’ 모양부터 ‘천천히 오르는’ 모양까지 그릴 수 있는 곡선입니다.</li>
+        <li><b>Curve Fitting</b>은 실제 데이터에 가장 잘 맞도록 그 두 값을 찾는 작업입니다.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h4>이 프로젝트에서의 역할</h4>
+      <ul>
+        <li>성숙기 제품의 행사 이력에 Weibull 곡선을 맞춰, 행사가 판매를 얼마나 끌어올리는지(반등 효과)를 추정하는 LIFT 모델을 개발했습니다.</li>
+        <li>곡선이 수식으로 남기 때문에 “다음 달에 할인을 하면 판매가 얼마나 늘까?”를 미리 계산해 보는 시뮬레이션에 쓸 수 있습니다.</li>
+        <li><small>예시: 행사 1주차에 판매가 크게 뛰고 3~4주차에 평소 수준으로 돌아오는 패턴을 곡선 하나로 표현</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">5) 성능 평가와 운영</h3>
+  <div class="two">
+    <div class="feat">
+      <h4>평가 지표</h4>
+      <ul>
+        <li><b>정확도:</b> 예측이 실제 판매와 얼마나 가까운지입니다. 수요예측에서는 흔히 1 − |실제 − 예측| ÷ 실제로 계산합니다.</li>
+        <li><b>달성률:</b> 실제 판매가 예측의 몇 %를 채웠는지입니다. 100%보다 높으면 덜 예측한 것이고, 낮으면 더 예측한 것입니다.</li>
+        <li>정확도만 보면 많이 예측했는지 적게 예측했는지 알 수 없어서, 방향을 보여주는 달성률을 함께 봅니다.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h4>운영</h4>
+      <ul>
+        <li>두 지표를 법인·제품군별로 나눠 보는 평가 지표를 개발해, 어느 지역·제품에서 예측이 빗나가는지 확인할 수 있게 했습니다.</li>
+        <li>데이터 정리부터 예측·평가까지 매주 자동으로 돌아가는 주간 배치를 만들고, 운영 조직에 넘기는 이관 체계를 구축했습니다.</li>
+        <li>클라우드 환경은 AWS를 사용했습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <h2><span class="num">03</span>주요 용어</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>용어</th><th>뜻</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td>SKU</td><td>재고를 관리하는 가장 작은 제품 단위입니다. 같은 제품이라도 용량·색상이 다르면 SKU가 다릅니다.</td><td>같은 스마트폰 모델이라도 256GB 블랙과 512GB 실버는 서로 다른 SKU</td></tr>
+      <tr><td>법인</td><td>삼성전자가 각 나라·지역에 둔 판매 회사입니다.</td><td>미국 법인, 독일 법인 등 약 70개</td></tr>
+      <tr><td>Sell-in / Sell-out</td><td>Sell-in은 회사가 유통사·매장에 넘긴 수량, Sell-out은 매장이 소비자에게 실제로 판 수량입니다.</td><td>매장에 100대를 넣었고(Sell-in) 그중 80대가 팔렸다면 Sell-out은 80대</td></tr>
+      <tr><td>제품 생애주기</td><td>제품이 출시돼 단종될 때까지 판매가 변하는 흐름입니다.</td><td>도입기(판매 증가) → 성숙기(판매 안정) → 단종기(판매 감소)</td></tr>
+      <tr><td>Short Term Demand Plan</td><td>가까운 미래(수 주~수개월)의 판매 예측을 바탕으로 세우는 생산·재고 계획입니다.</td><td>다음 달 독일 법인의 세탁기 SKU별 확보 물량 결정</td></tr>
+      <tr><td>프로모션 / LIFT</td><td>프로모션은 할인·사은품 같은 판매 촉진 행사, LIFT는 그 행사로 판매가 평소보다 몇 배 늘었는지입니다.</td><td>평소 100대 → 행사 주간 150대면 LIFT 1.5배</td></tr>
+      <tr><td>주간 배치</td><td>정해진 작업을 사람이 손대지 않아도 매주 같은 시각에 자동으로 실행하는 것입니다.</td><td>매주 월요일 새벽 최신 판매 데이터로 예측을 다시 계산</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 </div>
