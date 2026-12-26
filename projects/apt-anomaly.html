@@ -33,7 +33,7 @@
       <div><dt>기간</dt><dd>2024.12 ~ 2025.06 (7개월)</dd></div>
       <div><dt>수행 기관</dt><dd>서강대학교 AI·SW대학원 (개인 연구)</dd></div>
       <div><dt>담당 역할</dt><dd>데이터 수집, 정답(라벨) 설계, 딥러닝 모델링·평가 전 과정</dd></div>
-      <div><dt>핵심 결과</dt><dd>이상거래 의심일 탐지 F1 0.6405 · 탐지일의 이상 점수는 정상일의 3.1배</dd></div>
+      <div><dt>핵심 결과</dt><dd>이상거래 의심일 탐지 F1 0.6405 · 기준선 튜닝으로 F1 최대 8.5% 개선</dd></div>
     </dl>
     <div class="toc"><a href="#intro">0. Intro · 가설과 결론</a><a href="#data">1. 연구 데이터</a><a href="#method">2. 연구 방법</a><a href="#result">3. 연구 결과</a><a href="#next">4. 시사점 및 향후 연구</a><a class="paper" href="https://dcollection.sogang.ac.kr/dcollection/srch/srchDetail/000000081833" target="_blank" rel="noopener">논문 보기 ↗</a></div>
   </div>
@@ -213,7 +213,7 @@
   <div class="kpis">
     <div class="kpi"><div class="v">0.6405</div><div class="l">최고 F1 · Autoformer</div><div class="s">정밀도 0.59 · 재현율 0.70 (설정 탐색 후)</div></div>
     <div class="kpi"><div class="v">3.1배</div><div class="l">탐지일의 이상 점수</div><div class="s">정상일 0.64 → 탐지일 2.00</div></div>
-    <div class="kpi"><div class="v">188만 건</div><div class="l">분석한 실거래 데이터</div><div class="s">25개 구 × 1,157일로 집계해 4개 모델 비교</div></div>
+    <div class="kpi"><div class="v">+8.5%</div><div class="l">기준선 튜닝에 따른 F1 개선 · LSTM</div><div class="s">F1 0.5858 → 0.6355 (평가 데이터에서 설정 탐색)</div></div>
   </div>
 
   <h3>1) 탐지 성능 · 처음 설정 vs 설정 탐색 후</h3>
