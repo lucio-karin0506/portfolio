@@ -7,7 +7,7 @@
   <meta name="description" content="서울 25개 구의 일 단위 아파트 매매 거래량을 딥러닝으로 예측해 이상거래 의심일을 탐지한 연구 (석사 학위논문)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
 </head>
 <body class="theme-anomaly">
 <nav class="nav" aria-label="주요 메뉴">
@@ -89,9 +89,9 @@
         <p class="m">구마다 거래 패턴이 다르므로, 이상 판정 기준선을 구별 · 시기별로 다시 잡는 ‘동적 임계값’을 쓰고 그 설정을 조정하면 탐지 성능이 올라간다</p>
         <p class="s">검증: 기준선 설정값(k, window) 630개 조합을 탐색해 처음 설정과 비교</p></div>
       <div class="hc-arrow" aria-hidden="true">→</div>
-      <div class="hc-c"><span class="tag">결론 3 · 확인</span>
-        <p class="m">설정을 탐색하자 4개 모델 모두 F1 상승 (+3.0% ~ +8.5%)</p>
-        <p class="s">LSTM이 <b>0.5858 → 0.6355</b>로 가장 크게 개선. 다만 구별 편차는 큼 (금천구 0.86 ~ 강남구 0.33)</p></div>
+      <div class="hc-c"><span class="tag">결론 3 · 부분 확인</span>
+        <p class="m">설정에 따라 F1이 +3.0% ~ +8.5% 더 높아질 수 있음을 확인</p>
+        <p class="s">LSTM이 <b>0.5858 → 0.6355</b>로 변화가 가장 큼. 다만 평가 데이터에서 가장 좋은 설정을 고른 값이라 <b>실제 성능보다 높게 나왔을 수 있음</b>. 구별 편차도 큼 (금천구 0.86 ~ 강남구 0.33)</p></div>
     </div>
   </div>
   <p class="note">※ F1: ‘이상이라고 한 날이 실제 의심일인 비율(정밀도)’과 ‘실제 의심일 중 찾아낸 비율(재현율)’을 함께 반영한 점수 (0 ~ 1, 높을수록 좋음) | 정답은 이 연구에서 설계한 이상 점수(Anomaly Score) 기준의 의심일</p>
@@ -205,15 +205,15 @@
     <div class="step"><div class="t">④ 기준선 갱신</div><div class="d">달라졌으면 다음 구간을 새 기준으로 삼아 기준선 재설정</div></div>
     <div class="step"><div class="t">⑤ 이상 판정</div><div class="d">그날 오차 &gt; 기준선<br>→ 이상거래 의심일</div></div>
   </div>
-  <p class="note">James Clark et al. (2018)의 적응형 임계값 방식을 적용 | 설정값 탐색: k 1.0 ~ 3.0 (0.1 간격) × window 1 ~ 30일 조합 중 모델별 F1이 가장 높은 조합 선택 (처음 설정은 k = 2, window = 30)</p>
+  <p class="note">James Clark et al. (2018)의 적응형 임계값 방식을 적용 | 설정값 탐색: k 1.0 ~ 3.0 (0.1 간격) × window 1 ~ 30일 조합 중 평가(Test) 데이터에서 모델별 F1이 가장 높은 조합 선택 (처음 설정은 k = 2, window = 30)</p>
 </section>
 
 <section id="result">
   <h2><span class="num">03</span>연구 결과</h2>
   <div class="kpis">
-    <div class="kpi"><div class="v">0.6405</div><div class="l">최고 F1 · Autoformer</div><div class="s">정밀도 0.59 · 재현율 0.70</div></div>
+    <div class="kpi"><div class="v">0.6405</div><div class="l">최고 F1 · Autoformer</div><div class="s">정밀도 0.59 · 재현율 0.70 (설정 탐색 후)</div></div>
     <div class="kpi"><div class="v">3.1배</div><div class="l">탐지일의 이상 점수</div><div class="s">정상일 0.64 → 탐지일 2.00</div></div>
-    <div class="kpi"><div class="v">+8.5%</div><div class="l">기준선 설정 탐색 효과 · LSTM</div><div class="s">F1 0.5858 → 0.6355</div></div>
+    <div class="kpi"><div class="v">188만 건</div><div class="l">분석한 실거래 데이터</div><div class="s">25개 구 × 1,157일로 집계해 4개 모델 비교</div></div>
   </div>
 
   <h3>1) 탐지 성능 · 처음 설정 vs 설정 탐색 후</h3>
@@ -223,9 +223,9 @@
     </div>
     <div>
       <ul class="list">
-        <li><strong>4개 모델 모두 F1 상승:</strong> 기준선 설정을 탐색한 뒤 +3.0% ~ +8.5% 개선</li>
-        <li><strong>가장 크게 오른 모델은 LSTM:</strong> 0.5858 → 0.6355 (+8.5%)</li>
-        <li><strong>가장 높은 모델은 Autoformer:</strong> F1 0.6405. 재현율이 0.62 → 0.70으로 올라 놓치는 의심일이 줄어듦</li>
+        <li><strong>설정에 따른 F1 변화:</strong> 4개 모델에서 +3.0% ~ +8.5%. 평가 데이터에서 가장 좋은 설정을 고른 결과이므로 상한에 가까운 값</li>
+        <li><strong>변화가 가장 큰 모델은 LSTM:</strong> 0.5858 → 0.6355 (+8.5%)</li>
+        <li><strong>가장 높은 모델은 Autoformer:</strong> F1 0.6405. 재현율은 0.62 → 0.70으로 올라 놓치는 의심일이 줄었지만, 정밀도는 0.62 → 0.59로 낮아져 잘못 탐지한 날의 비율은 늘어남</li>
       </ul>
     </div>
   </div>
@@ -279,6 +279,7 @@
     </ul></div>
     <div class="feat"><h4>한계</h4><ul>
       <li>정답이 공식 데이터가 아니라, 직접 설계한 점수로 유추한 의심일</li>
+      <li>기준선 설정(k, window)을 평가 데이터에서 골라 성능이 실제보다 높게 나왔을 수 있음 → 검증 데이터에서 설정을 정한 뒤 다시 평가할 필요</li>
       <li>계약 해제일 · 거래 유형이 공개된 2021년 이후 데이터만 쓸 수 있어 기간이 약 3년으로 짧음</li>
       <li>금리 · 인구 같은 월 단위 통계는 하루 단위 데이터와 맞추기 어려워 반영하지 못함</li>
     </ul></div>
@@ -299,6 +300,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261220f"></script>
+<script src="../assets/js/main.js?v=20261226b"></script>
 </body>
 </html>

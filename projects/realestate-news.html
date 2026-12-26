@@ -7,7 +7,7 @@
   <meta name="description" content="서울 동네 뉴스 17,075건의 주제·감성과 아파트·비아파트 거래량의 관계를 분석한 연구 (정보과학회 컴퓨팅의 실제 논문지)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
 </head>
 <body class="theme-news">
 <nav class="nav" aria-label="주요 메뉴">
@@ -33,7 +33,7 @@
       <div><dt>기간</dt><dd>2024.10 ~ 2026.03</dd></div>
       <div><dt>수행 기관</dt><dd>서강대학교 AI·SW대학원</dd></div>
       <div><dt>담당 역할</dt><dd>뉴스 수집·정제, 요약·주제 분류·감성 분석, 통계 검정, 논문 집필</dd></div>
-      <div><dt>핵심 결과</dt><dd>뉴스를 주제별로 나누자 거래량과의 단기 연동 10% → 27%</dd></div>
+      <div><dt>핵심 결과</dt><dd>동네 뉴스 21,996건 수집 · 정제부터 주제 · 감성 분류, 거래량 비교까지 분석 과정 구축</dd></div>
     </dl>
     <div class="toc"><a href="#intro">0. Intro · 가설과 결론</a><a href="#data">1. 연구 데이터</a><a href="#method">2. 연구 방법</a><a href="#result">3. 연구 결과</a><a href="#next">4. 시사점 및 향후 연구</a><a class="paper" href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003314913" target="_blank" rel="noopener">논문 보기 ↗</a></div>
   </div>
@@ -44,7 +44,7 @@
 
 <section id="intro">
   <h2><span class="num">00</span>Intro · 가설과 결론</h2>
-  <p class="callout"><b>한 줄 요약:</b> 서울 동네 뉴스 17,075건의 <b>주제</b>와 <b>분위기(긍정 · 부정)</b>를 AI로 분류한 뒤, 약 14년치 주택 거래량 196만 건과 비교해 “어떤 뉴스가 어느 지역 · 어떤 주택의 거래량과 함께 움직이는가”를 통계로 확인한 연구입니다.</p>
+  <p class="callout"><b>한 줄 요약:</b> 서울 동네 뉴스 17,075건의 <b>주제</b>와 <b>분위기(긍정 · 부정)</b>를 AI로 분류한 뒤, 약 14년치 주택 거래량 196만 건과 비교해 “어떤 뉴스가 어느 지역 · 어떤 주택의 거래량과 함께 움직이는가”를 통계로 살펴본 탐색적 연구입니다.</p>
 
   <h3>1) 왜 이 연구를 했는가</h3>
   <ul class="list">
@@ -69,17 +69,17 @@
         <p class="m">뉴스를 주제별로 나누면 거래량과의 관계가 더 잘 드러난다</p>
         <p class="s">검증: 뉴스를 6개 주제로 분류한 뒤, 주제별 감성 비율로 같은 검정을 반복</p></div>
       <div class="hc-arrow" aria-hidden="true">→</div>
-      <div class="hc-c"><span class="tag">결론 2 · 확인</span>
-        <p class="m">주제별로 나누자 단기 연동이 10% → 27%로 증가</p>
-        <p class="s">120개 조합 중 <b>32개(27%)</b>가 6개월 이내 시차로 연동. 이 중 25개가 긍정 뉴스와의 연동</p></div>
+      <div class="hc-c"><span class="tag">결론 2 · 탐색적 결과</span>
+        <p class="m">주제별로 나누면 단기 연동으로 나타난 조합의 비율이 더 높음 (10% → 27%)</p>
+        <p class="s">120개 조합 중 <b>32개(27%)</b>가 6개월 이내 시차로 연동. 다만 우연히 나올 수 있는 비율과 비교하지는 않아 확정된 결론은 아님</p></div>
     </div>
     <div class="hc-row">
       <div class="hc-h"><span class="tag">가설 3</span>
         <p class="m">아파트와 비아파트, 그리고 권역에 따라 반응하는 뉴스 주제가 다르다</p>
         <p class="s">검증: 단기 연동이 나타난 조합을 주택 유형 · 권역 · 주제별로 비교</p></div>
       <div class="hc-arrow" aria-hidden="true">→</div>
-      <div class="hc-c"><span class="tag">결론 3 · 확인</span>
-        <p class="m">아파트는 정책 · 거래 뉴스, 비아파트는 생활 밀착 뉴스와 연동</p>
+      <div class="hc-c"><span class="tag">결론 3 · 탐색적 결과</span>
+        <p class="m">아파트는 정책 · 거래 뉴스, 비아파트는 생활 밀착 뉴스와 더 자주 연동되는 경향</p>
         <p class="s">‘부동산 정책 · 거래’ 주제는 <b>아파트 4 · 비아파트 1</b>, ‘서비스 · 센터 운영’ 주제는 <b>비아파트 5 · 아파트 3</b>. 권역마다 반응하는 주제와 시차도 다름</p></div>
     </div>
   </div>
@@ -89,8 +89,8 @@
   <div class="flow arrows">
     <div class="step"><div class="t">데이터</div><div class="d">서울 25개 구 동네 뉴스 <b>21,996건</b><br>주택 거래량 <b>196만 건</b><br>2010.06 ~ 2024.09</div></div>
     <div class="step"><div class="t">방법</div><div class="d">AI로 기사 요약 → 주제 분류 → 긍정 · 부정 판정<br>이후 통계 검정으로 거래량과 비교</div></div>
-    <div class="step"><div class="t">결과</div><div class="d">주제별로 나눠야 관계가 보임<br>단기 연동 <b>10% → 27%</b></div></div>
-    <div class="step"><div class="t">시사점</div><div class="d">뉴스는 주제 · 권역 · 주택 유형별로 나눠 봐야 시장 신호로 쓸 수 있음</div></div>
+    <div class="step"><div class="t">결과</div><div class="d">권역 · 주택 유형에 따라 연동되는 뉴스 주제가 다른 경향을 관찰 (탐색적 결과)</div></div>
+    <div class="step"><div class="t">시사점</div><div class="d">뉴스를 시장 분석에 쓸 때 주제 · 권역 · 주택 유형별로 나눠 볼 필요</div></div>
   </div>
 
   <h3>4) 사용 기술</h3>
@@ -148,7 +148,7 @@
     <div class="step"><div class="t">② 정제</div><div class="d">본문 없는 기사 · 중복 · 다른 지역 기사 제거<br><b>17,075건</b></div></div>
     <div class="step"><div class="t">③ 요약</div><div class="d">KoBART로 핵심만 남겨 짧게<br>평균 길이 <b>38% 단축</b></div></div>
     <div class="step"><div class="t">④ 주제 분류</div><div class="d">BERTopic으로 비슷한 기사끼리 묶음<br><b>6개 주제</b></div></div>
-    <div class="step"><div class="t">⑤ 감성 분석 <small class="llm">LLM</small></div><div class="d">GPT-4o로 긍정 · 부정 · 중립 확률 산출<br><b>99.5%</b> 자동 부여</div></div>
+    <div class="step"><div class="t">⑤ 감성 분석 <small class="llm">LLM</small></div><div class="d">GPT-4o로 긍정 · 부정 · 중립 확률 산출<br>응답률 <b>99.5%</b></div></div>
     <div class="step"><div class="t">⑥ 통계 검정</div><div class="d">권역 × 월 단위로 감성 비율과 거래량 비교</div></div>
   </div>
 
@@ -158,7 +158,7 @@
     <tbody>
       <tr><td>③ 요약</td><td>KoBART로 기사 내용을 새 문장으로 요약 (원문 길이의 40 ~ 60%). 모델 입력 한도(1,024토큰)를 넘는 긴 기사는 나눠서 요약한 뒤 합침</td><td>원문에는 반복 표현과 주제와 무관한 정보가 많아 주제 · 감성 분류를 방해</td><td>평균 길이 204 → 126<br>(약 38% 단축)</td></tr>
       <tr><td>④ 주제 분류</td><td>문장의 의미를 숫자로 바꾼 뒤(KR-SBERT) 비슷한 기사끼리 자동으로 묶는 BERTopic으로 20개 주제를 뽑고, 겹치는 주제를 합쳐 6개로 정리</td><td>17,075건을 사람이 모두 읽고 분류하기는 불가능. 단어 빈도만 보는 기존 방식(LDA)과 달리 문맥을 반영</td><td>20개 → 6개 주제</td></tr>
-      <tr><td>⑤ 감성 분석</td><td>GPT-4o에 요약문을 주고 긍정 · 부정 · 중립일 확률을 정해진 형식으로 답하게 함. 답을 받지 못한 기사는 자동으로 다시 요청<br><small>예시: ‘○○구 어린이 도서관 개관’ → 긍정 0.8 · 중립 0.15 · 부정 0.05</small></td><td>부동산 뉴스에는 ‘이 기사는 긍정’ 같은 정답 데이터가 없어 모델을 직접 학습시킬 수 없음 → 학습 없이 쓸 수 있는 LLM 활용</td><td>17,075건 중 16,997건(99.5%)에 감성 부여<br><small>1차 16,193건 → 재시도로 804건 추가</small></td></tr>
+      <tr><td>⑤ 감성 분석</td><td>GPT-4o에 요약문을 주고 긍정 · 부정 · 중립일 확률을 정해진 형식으로 답하게 함. 답을 받지 못한 기사는 자동으로 다시 요청<br><small>예시: ‘○○구 어린이 도서관 개관’ → 긍정 0.8 · 중립 0.15 · 부정 0.05</small></td><td>부동산 뉴스에는 ‘이 기사는 긍정’ 같은 정답 데이터가 없어 모델을 직접 학습시킬 수 없음 → 학습 없이 쓸 수 있는 LLM 활용</td><td>17,075건 중 16,997건에서 감성 값 확보 (응답률 99.5%)<br><small>1차 16,193건 → 재시도로 804건 추가. 사람이 판정한 결과와 비교한 정확도는 검증하지 않음</small></td></tr>
       <tr><td>⑥ 통계 검정</td><td>권역 · 월(· 주제)별로 기사들의 감성 확률을 평균한 ‘감성 비율’을 만들고, 거래량과 아래 4가지 검정으로 비교</td><td>‘함께 움직이는가’와 ‘어느 쪽이 먼저 움직이는가’를 눈대중이 아닌 수치로 판단</td><td>뉴스 전체 20개 조합,<br>주제별 120개 조합 검정</td></tr>
     </tbody>
   </table></div>
@@ -179,9 +179,9 @@
 <section id="result">
   <h2><span class="num">03</span>연구 결과</h2>
   <div class="kpis">
-    <div class="kpi"><div class="v">10% → 27%</div><div class="l">거래량과 단기 연동된 조합 비율</div><div class="s">뉴스 전체 2 / 20 → 주제별 32 / 120</div></div>
-    <div class="kpi"><div class="v">32개 중 25개</div><div class="l">긍정 뉴스와의 연동</div><div class="s">부정 뉴스와의 연동은 7개</div></div>
-    <div class="kpi"><div class="v">4 vs 1</div><div class="l">‘정책 · 거래’ 뉴스와의 단기 연동</div><div class="s">아파트 4개 · 비아파트 1개</div></div>
+    <div class="kpi"><div class="v">17,075건</div><div class="l">분석에 사용한 동네 뉴스</div><div class="s">21,996건 수집 후 중복 · 무관 기사 정제</div></div>
+    <div class="kpi"><div class="v">6개 주제</div><div class="l">AI로 분류한 뉴스 주제</div><div class="s">주제 · 권역별 긍정 · 부정 비율 비교</div></div>
+    <div class="kpi"><div class="v">196만 건</div><div class="l">비교한 주택 거래량</div><div class="s">5개 권역 × 아파트 · 비아파트, 약 14년</div></div>
   </div>
 
   <h3>1) 뉴스에는 어떤 주제 · 분위기가 많았나</h3>
@@ -215,7 +215,7 @@
     </div>
   </div>
   <ul class="list" style="margin-top:20px">
-    <li><strong>주제별로 나눠야 보임:</strong> 뉴스 전체를 합친 감성으로는 단기 연동이 20개 중 2개였지만, 주제별로 나누자 120개 중 32개로 늘어남</li>
+    <li><strong>주제별로 나누면 연동 조합의 비율이 높아짐:</strong> 뉴스 전체를 합친 감성으로는 단기 연동이 20개 중 2개였지만, 주제별로 나누자 120개 중 32개로 나타남. 우연히 나올 수 있는 비율과의 비교는 추가 검증이 필요</li>
     <li><strong>긍정 뉴스와 더 자주 연동:</strong> 단기 연동 32개 중 25개가 긍정 뉴스. 주택 유형별로는 아파트 17개 · 비아파트 15개로 아파트가 조금 더 많음</li>
     <li><strong>주택 유형마다 다른 주제에 반응:</strong> 아파트는 ‘부동산 정책 · 거래’ 같은 정책 · 구조적 주제, 비아파트는 ‘서비스 · 센터 운영’ 같은 생활 밀착 주제와 연동</li>
     <li><strong>권역마다 다른 반응:</strong> 예) 도심권은 정책 · 거래 뉴스의 긍정 감성과 아파트 · 비아파트 모두 5개월 시차로, 동남권은 상권 개발 · 정비 뉴스의 긍정 감성과 2개월 시차로 연동</li>
@@ -238,13 +238,13 @@
   <h2><span class="num">04</span>시사점 및 향후 연구</h2>
   <div class="three">
     <div class="feat"><h4>시사점</h4><ul>
-      <li>뉴스를 시장 신호로 쓰려면 ‘전체 분위기’가 아니라 <b>주제 · 권역 · 주택 유형별로 나눠</b> 봐야 함</li>
-      <li>서울을 하나의 시장으로 가정한 기존 연구와 달리, 같은 뉴스에도 아파트와 비아파트가 다르게 반응함을 데이터로 제시</li>
-      <li>정답 데이터가 없는 분야에서도 요약 모델 + LLM 조합으로 감성 데이터를 만들 수 있음을 보임 (99.5% 자동 부여)</li>
+      <li>뉴스를 시장 분석에 쓸 때 ‘전체 분위기’보다 <b>주제 · 권역 · 주택 유형별로 나눠</b> 볼 필요가 있음을 시사</li>
+      <li>서울을 하나의 시장으로 가정한 기존 연구와 달리, 같은 뉴스에도 아파트와 비아파트가 다르게 반응할 가능성을 데이터로 제시</li>
+      <li>정답 데이터가 없는 분야에서도 요약 모델 + LLM 조합으로 감성 데이터를 만드는 과정을 제시 (응답률 99.5%)</li>
     </ul></div>
     <div class="feat"><h4>한계</h4><ul>
-      <li>감성 결과는 특정 시점의 GPT-4o와 프롬프트 조건에서 나온 값 → 기사 한 건의 판정보다 월 단위 평균 추세로 해석</li>
-      <li>유의수준 5% 기준의 탐색적 분석으로, 인과관계를 확정하지는 않음</li>
+      <li>감성 결과는 특정 시점의 GPT-4o와 프롬프트 조건에서 나온 값 → 기사 한 건의 판정보다 월 단위 평균 추세로 해석. 사람이 판정한 결과와 비교한 정확도는 검증하지 않음</li>
+      <li>유의수준 5% 기준의 탐색적 분석으로, 인과관계를 확정하지는 않음. 단기 연동 비율(10% → 27%)도 우연히 나올 수 있는 비율과 비교하는 추가 검증이 필요</li>
       <li>분석 대상이 서울과 거래량에 한정</li>
     </ul></div>
     <div class="feat"><h4>향후 연구</h4><ul>
@@ -264,6 +264,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261220f"></script>
+<script src="../assets/js/main.js?v=20261226b"></script>
 </body>
 </html>

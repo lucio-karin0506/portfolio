@@ -93,6 +93,7 @@ section.alt { background: var(--bg-2); }
 
 /* ---------- Career / timeline ---------- */
 .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.info-grid .wide { grid-column: 1 / -1; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
 .card h3 { margin: 0 0 18px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
 .card h3 .ico { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-tint); color: var(--blue); display: grid; place-items: center; font-size: 15px; }

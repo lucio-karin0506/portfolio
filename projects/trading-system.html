@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시퀀스 레이블러 및 금융 거래 전략 시스템 개발 | 윤세영</title>
-  <meta name="description" content="레이블 지표 기반 거래 전략 작성·백테스트 시스템, 외부 데이터 적용으로 평균 수익률 7%p 향상">
+  <meta name="description" content="레이블 지표 기반 거래 전략 작성·백테스트 시스템, 외부 데이터 병합 기능을 갖춘 7개 메뉴의 데스크톱 프로그램">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
 </head>
 <body class="theme-datastudio">
 <nav class="nav" aria-label="주요 메뉴">
@@ -33,7 +33,7 @@
       <div><dt>기간</dt><dd>2020.12 ~ 2021.09 (10개월)</dd></div>
       <div><dt>수행 기관</dt><dd>데이터스튜디오</dd></div>
       <div><dt>담당 역할</dt><dd>주가 데이터 분석, GUI 개발, HTS 리서치, 수익률 검증</dd></div>
-      <div><dt>핵심 성과</dt><dd>평균 수익률 7%p 향상</dd></div>
+      <div><dt>핵심 성과</dt><dd>지표 25개 · 7개 메뉴의 거래 전략 프로그램 개발</dd></div>
     </dl>
     <div class="toc"><a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#features">2. 주요 기능</a></div>
   </div>
@@ -91,7 +91,6 @@
   <h2><span class="num">01</span>담당 업무 및 성과</h2>
   <h3>1) 핵심 성과</h3>
   <div class="kpis">
-    <div class="kpi"><div class="v">+7%p</div><div class="l">평균 수익률 향상</div><div class="s">2021년 상반기 시가총액 상위 10개 종목, 달러 환율 데이터 적용</div></div>
     <div class="kpi"><div class="v">25개</div><div class="l">지원 지표</div><div class="s">기술적 지표 11개 + 레이블 지표 14개</div></div>
     <div class="kpi"><div class="v">7개</div><div class="l">GUI 메뉴</div><div class="s">종목차트부터 백테스트 · 종목찾기까지</div></div>
   </div>
@@ -100,7 +99,7 @@
     <li><strong>HTS 리서치:</strong> 기존 HTS의 거래 전략 조건식이 작성하기 어렵다는 문제를 분석하고, Python 문법 형태로 쉽게 작성하는 거래 전략 조건식 기능 설계</li>
     <li><strong>주가 데이터 분석:</strong> 주가 증가율 · 하락률에 따라 고점 · 저점(매매 지점)을 표시하는 레이블 지표 14개를 개발해 기술적 지표 11개와 함께 전략에 활용</li>
     <li><strong>GUI 개발:</strong> PySide2 기반으로 종목차트 · 자료정제 · 거래전략 · 백테스트 등 7개 메뉴의 데스크톱 프로그램 개발</li>
-    <li><strong>수익률 검증:</strong> 주가에 환율 · 금리 등 외부 데이터를 병합하는 기능을 제안하고, 기존 전략에 달러 환율을 적용해 시가총액 상위 10개 종목의 평균 수익률 <b>7%p</b> 향상 검증</li>
+    <li><strong>수익률 검증:</strong> 주가에 환율 · 금리 등 외부 데이터를 병합하는 기능을 제안하고, 기존 전략에 달러 환율을 적용했을 때 수익률이 달라지는지 시가총액 상위 10개 종목으로 비교</li>
   </ul>
 </section>
 
@@ -123,7 +122,7 @@
   <ul class="list">
     <li>내부 파일에는 종목차트에서 생성한 주가 파일, 외부 파일에는 환율·금리·채권 수익률 등 주가에 영향을 줄 수 있는 데이터를 입력</li>
     <li>조인 컬럼, 조인 옵션, 공백 데이터 옵션을 지정해 파일 병합</li>
-    <li>기술·레이블 지표만 쓴 전략보다 달러 환율을 함께 적용했을 때, 2021년 상반기 시가총액 상위 10개 종목의 평균 수익률 <strong>7%p 증가</strong></li>
+    <li>기술·레이블 지표만 쓴 전략보다 달러 환율을 함께 적용했을 때, 2021년 상반기 시가총액 상위 10개 종목의 평균 수익률이 7%p 높게 나타남 (6개월 · 10개 종목으로 한정한 비교 결과)</li>
     <li>좋은 전략도 외부 요인에 따라 주가가 변할 수 있다는 생각에서 제안한 기능</li>
   </ul>
   <div class="gallery" style="margin-top:18px">
@@ -172,6 +171,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261220f"></script>
+<script src="../assets/js/main.js?v=20261226b"></script>
 </body>
 </html>

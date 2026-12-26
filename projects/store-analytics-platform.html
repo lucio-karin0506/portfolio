@@ -7,7 +7,7 @@
   <meta name="description" content="점포 적자 예측, 방문 고객 지표, 공통고객·임팩트 분석, 신규점 매출 예측, Kubeflow 파이프라인">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
 </head>
 <body class="theme-starbucks">
 <nav class="nav" aria-label="주요 메뉴">
@@ -33,7 +33,7 @@
       <div><dt>기간</dt><dd>2022.06 ~ 2024.01 (1년 8개월)</dd></div>
       <div><dt>수행 기관</dt><dd>골든플래닛</dd></div>
       <div><dt>담당 역할</dt><dd>데이터 전처리·마트 구축, EDA, 모델링, 파이프라인 생성·배포</dd></div>
-      <div><dt>핵심 성과</dt><dd>매장 관리 효율화 · 신규 입점 절차 간소화</dd></div>
+      <div><dt>핵심 성과</dt><dd>신규점 매출 예측 오차 11% · 조회 시간 30초 → 5초</dd></div>
     </dl>
     <div class="toc">
       <a href="#intro">0. Intro</a><a href="#work">1. 담당 업무 및 성과</a><a href="#deficit">2. 점포 적자 예측</a><a href="#customer">3. 방문 고객 지표</a><a href="#common">4. 공통고객 분석</a><a href="#impact">5. 임팩트 분석</a><a href="#newstore">6. 신규점 매출 예측</a><a href="#pipeline">7. 분석 파이프라인</a>
@@ -180,7 +180,7 @@
   </div>
 
   <h3>5) 지표 상세</h3>
-  <p class="callout">전제: 자사 멤버십 회원만 집계(비회원은 등급이 없고 충성고객이 아니라고 판단). 코로나 사회적 거리두기 이후인 21년 11월 ~ 22년 6월의 방문 현황을 파악했습니다.</p>
+  <p class="callout">전제: 자사 멤버십 회원만 집계(비회원은 등급이 없고 충성고객이 아니라고 판단). 코로나 단계적 일상회복이 시작된 21년 11월부터 22년 6월까지의 방문 현황을 파악했습니다.</p>
   <div class="two" style="margin-top:18px">
     <div class="feat"><h4>정기고객 · 점포별 충성 방문 고객 파악</h4><ul>
       <li>집계: 정기 고객 수와 매출 비중, 전체·정기 고객 평균 방문 주기(주중·주말)</li>
@@ -241,7 +241,7 @@
         <li>인접점포 5개 이상인 기준점포에서 상위 3개 인접점포가 공통고객 매출 비중의 평균 약 65%를 차지 (4위 이하는 약 52%) → 상위 3개로 한정</li>
       </ul>
     </div>
-    <figure><img src="../assets/img/store-radius.jpg" alt="기준점포 반경 1km 원 안팎에 인접점포가 표시된 지도 일러스트" loading="lazy"><figcaption>[그림 3] 기준점포 반경 1km 인접점포 예시</figcaption></figure>
+    <figure><div class="arch-wrap"><svg class="arch" style="min-width:0" viewBox="0 0 520 370" role="img" aria-label="기준점포를 중심으로 반경 안의 점포는 인접점포, 반경 밖의 점포는 분석 제외로 구분한 모식도"><circle class="res" cx="260" cy="165" r="112" style="stroke:var(--blue);stroke-width:2;stroke-dasharray:7 5"/><path class="ln" d="M260 165 L372 165"/><text class="lb" x="318" y="157" text-anchor="middle">반경 1km</text><circle cx="198" cy="125" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/><circle cx="308" cy="95" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/><circle cx="338" cy="193" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/><circle cx="230" cy="237" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/><circle cx="176" cy="195" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/><circle cx="88" cy="77" r="8" fill="#c4cad3"/><circle cx="418" cy="61" r="8" fill="#c4cad3"/><circle cx="438" cy="227" r="8" fill="#c4cad3"/><circle cx="100" cy="261" r="8" fill="#c4cad3"/><circle cx="280" cy="27" r="8" fill="#c4cad3"/><circle cx="260" cy="165" r="14" fill="var(--blue-ink)" stroke="#fff" stroke-width="3"/><text class="tt" x="260" y="201" text-anchor="middle">기준점포</text><g transform="translate(0 340)"><circle cx="78" cy="0" r="9" fill="var(--blue-ink)"/><text x="94" y="5">기준점포</text><circle cx="190" cy="0" r="7" fill="var(--blue)"/><text x="204" y="5">인접점포 (반경 안)</text><circle cx="352" cy="0" r="7" fill="#c4cad3"/><text x="366" y="5">집계 제외 (반경 밖)</text></g></svg></div><figcaption>[그림 3] 기준점포 반경 1km 인접점포 매핑 모식도</figcaption></figure>
   </div>
 </section>
 
@@ -296,7 +296,7 @@
       <tbody>
         <tr><td>개점</td><td>인접점포 매출 감소 → Impact 음수 분포</td><td>대체로 음수로, 가설과 같은 방향. 점포별 차이가 커서 약 −140만 ~ +35만 원에 분포. 개점 후 한 달간 공통고객 순매출 비율이 평균 약 12% 증가</td></tr>
         <tr><td>폐점</td><td>인접점포 매출 증가 → Impact 양수 분포</td><td>대부분 양수로, 가설과 같은 방향. 약 −9만 ~ +57만 원에 분포해 개점보다 변화 폭이 작음</td></tr>
-        <tr><td>리뉴얼</td><td>공사 중 증가, 이후 감소 → 양수 분포</td><td>0 부근에 분포. 점포 1개만 예상 매출이 크게 감소할 것으로 예측</td></tr>
+        <tr><td>리뉴얼</td><td>공사 중 증가, 이후 감소 → 양수 분포</td><td>대부분 음수 쪽(약 −100만 ~ +75만 원)에 분포해 가설과 다른 결과. 점포 1개는 약 +450만 원으로 크게 벗어난 이상치</td></tr>
       </tbody>
     </table></div>
     <figure><img src="../assets/img/impact-dist.png" alt="개점, 폐점, 리뉴얼 이벤트별 임팩트 값 분포" loading="lazy"><figcaption>[그림 5] 이벤트별 임팩트 분포 (위에서부터 개점, 폐점, 리뉴얼). 가로축 단위가 서로 다름: 개점 · 리뉴얼은 100만 원, 폐점은 10만 원</figcaption></figure>
@@ -337,18 +337,18 @@
       <li><strong>외부 데이터</strong>: 집객 시설 수, 주요 경쟁사 점포 수, 아파트·공동주택 수, 거주·직장·관광 유동인구와 통행량, 평균 자산·가구 소득, 카테고리별 카드 소비 금액</li>
       <li><strong>Feature Selection</strong>: 점포 유형·시가지 여부·운영상권별로 나눠 순매출과의 상관관계 파악. 반경 내 평균 자산, 통행량, 경쟁사 점포 수 등이 약 0.6으로 높음. 속성마다 상관이 가장 높은 반경을 선택해 <b>25개 변수</b> 선정</li>
       <li><strong>기간</strong>: 학습 — 개점 이전 1년(월별) / 예측 — 개점 이후 3개월(월별, 신규점 매출을 집중 추적하는 기간)</li>
-      <li><strong>모델</strong>: Vertex AI AutoML(MAPE 23%, R² 77.3)은 성능·비용 측면에서 제외 → Pycaret으로 Baseline 5개 비교 후 <b>LightGBM</b> 선정, Optuna TPE Sampler로 튜닝</li>
+      <li><strong>모델</strong>: Vertex AI AutoML(MAPE 23%, R² 0.773)은 성능·비용 측면에서 제외 → Pycaret으로 Baseline 5개 비교 후 <b>LightGBM</b> 선정, Optuna TPE Sampler로 튜닝</li>
       <li><strong>평가지표 MAPE</strong>: 지역별 외부데이터 이상치가 많고, 비율 모델과 직관적으로 비교하기 위해 선정</li>
     </ul>
     <div>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>예측 대상</th><th class="num">MAPE</th><th class="num">R²</th></tr></thead>
         <tbody>
-          <tr class="hl"><td>순매출액</td><td class="num">11%</td><td class="num">87.4</td></tr>
-          <tr><td>Takeout 매출 비율</td><td class="num">10%</td><td class="num">87.2</td></tr>
-          <tr><td>Bev 매출 비율</td><td class="num">13%</td><td class="num">85.1</td></tr>
-          <tr><td>Food 매출 비율</td><td class="num">13%</td><td class="num">86.4</td></tr>
-          <tr><td style="color:var(--muted)">참고: AutoML (순매출)</td><td class="num" style="color:var(--muted)">23%</td><td class="num" style="color:var(--muted)">77.3</td></tr>
+          <tr class="hl"><td>순매출액</td><td class="num">11%</td><td class="num">0.874</td></tr>
+          <tr><td>Takeout 매출 비율</td><td class="num">10%</td><td class="num">0.872</td></tr>
+          <tr><td>Bev 매출 비율</td><td class="num">13%</td><td class="num">0.851</td></tr>
+          <tr><td>Food 매출 비율</td><td class="num">13%</td><td class="num">0.864</td></tr>
+          <tr><td style="color:var(--muted)">참고: AutoML (순매출)</td><td class="num" style="color:var(--muted)">23%</td><td class="num" style="color:var(--muted)">0.773</td></tr>
         </tbody>
       </table></div>
       <p class="note">Herein 비율 = 1 − Takeout 비율 · 기타 상품 비율 = 1 − Bev − Food</p>
@@ -416,6 +416,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261220f"></script>
+<script src="../assets/js/main.js?v=20261226b"></script>
 </body>
 </html>

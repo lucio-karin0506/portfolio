@@ -7,7 +7,7 @@
   <meta name="description" content="4-Layer Multi-Agent 아키텍처, Vector·Graph RAG 기반 SCM Agent 개발">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴">
@@ -106,6 +106,25 @@
       <li>EX·EM 기반 Text2SQL 성능 검증</li>
       <li>노드별 실패 원인 분석으로 검색·프롬프트·Agent 워크플로우 고도화</li></ul></div>
   </div>
+  <h3>3) Text2SQL Agent 처리 흐름</h3>
+  <p>데이터베이스 언어(SQL)를 모르는 사용자가 평소 쓰는 말로 질문하면, Agent가 SQL을 만들어 실행하고 결과를 해석해 줍니다.</p>
+  <div class="flow arrows">
+    <div class="step"><div class="t">① 질문 의도 파악</div><div class="d">무엇을 알고 싶은 질문인지 분류<br><b>Question Intent Agent</b></div></div>
+    <div class="step"><div class="t">② 모호하면 되묻기</div><div class="d">기간 · 대상이 불분명하면 사용자에게 확인 (HITL)</div></div>
+    <div class="step"><div class="t">③ 관련 정보 검색</div><div class="d">질문에 필요한 테이블 · 컬럼 설명, 업무 용어, SQL 예제를 검색</div></div>
+    <div class="step"><div class="t">④ SQL 생성 · 검증</div><div class="d">검색한 정보로 SQL을 만들고 실행 전에 규칙으로 점검 (Guardrail)<br><b>SQL Agent</b></div></div>
+    <div class="step"><div class="t">⑤ 실행 · 해석</div><div class="d">SQL 실행 결과를 바탕으로 인사이트 제공<br><b>Insight Agent</b></div></div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:18px"><table class="tbl">
+    <thead><tr><th>용어</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>HITL</td><td>Human-in-the-Loop. AI가 혼자 추측하지 않고 중간에 사람의 확인을 받는 방식. 예: “재고 알려줘” → “어느 창고의 재고인가요?”</td></tr>
+      <tr><td>Hybrid 검색</td><td>뜻이 비슷한 정보를 찾는 검색(Dense)과 단어가 일치하는 정보를 찾는 검색(Sparse)을 함께 쓰는 방식. 두 결과의 순위를 합치고(RRF) 관련도 순으로 다시 정렬(Reranker)</td></tr>
+      <tr><td>Guardrail</td><td>AI가 만든 결과가 정해진 규칙을 벗어나지 않는지 점검하는 안전장치</td></tr>
+      <tr><td>EX · EM</td><td>Text2SQL 평가 지표. EX는 SQL 실행 결과가 정답과 같은 비율, EM은 SQL 문장 구성이 정답과 일치하는 비율</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">용어 예시는 이해를 돕기 위한 가상의 질문입니다.</p>
 </section>
 
 </div>
@@ -116,6 +135,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261220f"></script>
+<script src="../assets/js/main.js?v=20261226b"></script>
 </body>
 </html>
