@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>서울시 아파트 매매 거래량 이상탐지 | 윤세영</title>
   <meta name="description" content="서울 25개 구의 일 단위 아파트 매매 거래량을 딥러닝으로 예측해 이상거래 의심일을 탐지한 연구 (석사 학위논문)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="서울시 아파트 매매 거래량 이상탐지 | 윤세영">
+  <meta property="og:description" content="서울 25개 구의 일 단위 아파트 매매 거래량을 딥러닝으로 예측해 이상거래 의심일을 탐지한 연구 (석사 학위논문)">
+  <meta property="og:url" content="https://lucio-karin0506.github.io/portfolio/projects/apt-anomaly.html">
+  <meta property="og:image" content="https://lucio-karin0506.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261226b">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227a">
 </head>
 <body class="theme-anomaly">
 <nav class="nav" aria-label="주요 메뉴">
@@ -20,6 +29,7 @@
       <li><a href="../index.html#skills">Skills</a></li>
       <li><a href="../index.html#projects">Projects</a></li>
       <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -179,7 +189,7 @@
   </div>
   <p class="note">가중치: 구마다 각 지표가 거래량과 얼마나 관련 있는지(Spearman 상관계수)를 계산해 합이 1이 되도록 정함 | 직전 30일 기준: 거래 신고 기한이 30일이라 거래량 변화가 최대 한 달 늦게 반영되기 때문</p>
   <div class="chart" data-type="col" data-title="행정구별 의심일 비중 (%)" style="margin-top:24px">
-    <script type="application/json">{"labels":["광진구","강북구","구로구","금천구","동대문구","종로구","양천구","성동구","서대문구","중랑구","중구","은평구","마포구","동작구","성북구","관악구","도봉구","송파구","용산구","강서구","강남구","강동구","서초구","영등포구","노원구"],"series":[{"name":"의심일 비중","color":"var(--blue-soft)","values":[6.7,6.3,6.1,6.1,6.1,6.1,6.0,6.0,5.9,5.7,5.6,5.6,5.6,5.5,5.5,5.4,5.4,5.4,5.2,5.2,5.2,4.9,4.8,4.6,4.5]}],"fmt":"dec1","unit":"%","min":4,"note":"세로축은 4%부터 표시 · 막대에 마우스를 올리면 값이 보입니다."}</script>
+    <script type="application/json">{"labels":["광진구","강북구","구로구","금천구","동대문구","종로구","양천구","성동구","서대문구","중랑구","중구","은평구","마포구","동작구","성북구","관악구","도봉구","송파구","용산구","강서구","강남구","강동구","서초구","영등포구","노원구"],"series":[{"name":"의심일 비중","color":"var(--blue-soft)","values":[6.7,6.3,6.1,6.1,6.1,6.1,6.0,6.0,5.9,5.7,5.6,5.6,5.6,5.5,5.5,5.4,5.4,5.4,5.2,5.2,5.2,4.9,4.8,4.6,4.5]}],"fmt":"dec1","unit":"%","min":4,"note":"세로축은 4%부터 표시 · 가장 높은 곳은 광진구 6.7%, 가장 낮은 곳은 노원구 4.5%입니다."}</script>
   </div>
 
   <h3>2) 탐지 모델 · 다음 날 거래량 예측</h3>
@@ -191,7 +201,7 @@
     <div class="step"><div class="t">예측 오차</div><div class="d">|실제 거래량 − 예측 거래량|<br><small>클수록 ‘평소와 다른 날’</small></div></div>
   </div>
   <ul class="list" style="margin-top:16px">
-    <li><strong>정답을 미리 보지 않는 구조:</strong> 정답을 만든 지표(신고가 · 계약 해지 · 직거래 비중)는 모델 입력에 넣지 않고, 거래 변수만 사용</li>
+    <li><strong>사후 신고 지표는 입력에서 제외:</strong> 정답을 만든 지표 중 신고가 · 계약 해지 · 직거래 비중은 모델 입력에 넣지 않고, 거래 변수만 사용. 나머지 하나인 거래량 급변 정도는 예측 대상인 거래량으로 계산</li>
     <li><strong>모델 4종 비교:</strong> 순서가 있는 데이터를 다루는 기본 모델(LSTM)과, 긴 기간의 패턴을 잘 잡도록 발전한 시계열 모델(Transformer · Informer · Autoformer)을 같은 조건에서 비교</li>
   </ul>
   <p class="note">학습 설정: 정상일만 사용 · MSE Loss · AdamW (lr 1e-4) · batch 64 · 50 epoch | Transformer 계열: label length 10 · d_model 64 · head 4 · 인코더 · 디코더 각 2층 | 출력에 Softplus를 적용해 거래량이 음수가 되지 않게 함</p>
@@ -280,6 +290,7 @@
     <div class="feat"><h4>한계</h4><ul>
       <li>정답이 공식 데이터가 아니라, 직접 설계한 점수로 유추한 의심일</li>
       <li>기준선 설정(k, window)을 평가 데이터에서 골라 성능이 실제보다 높게 나왔을 수 있음 → 검증 데이터에서 설정을 정한 뒤 다시 평가할 필요</li>
+      <li>정답 요소 중 거래량 급변 정도는 모델이 예측하는 거래량으로 계산되어, 탐지 성능에 유리하게 작용했을 수 있음</li>
       <li>계약 해제일 · 거래 유형이 공개된 2021년 이후 데이터만 쓸 수 있어 기간이 약 3년으로 짧음</li>
       <li>금리 · 인구 같은 월 단위 통계는 하루 단위 데이터와 맞추기 어려워 반영하지 못함</li>
     </ul></div>
@@ -300,6 +311,6 @@
   </nav>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261226b"></script>
+<script src="../assets/js/main.js?v=20261227a"></script>
 </body>
 </html>

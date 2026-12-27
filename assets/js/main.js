@@ -1,5 +1,8 @@
 /* Seyoung Yoon portfolio — nav, reveal, and small dependency-free charts */
 (function () {
+  // Marks that scripts run, so CSS may hide .reveal blocks until they scroll in
+  document.documentElement.classList.add('js');
+
   // ----- Mobile nav -----
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
@@ -9,7 +12,7 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') links.classList.remove('open');
+      if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
     });
   }
 
@@ -95,7 +98,7 @@
     btn.setAttribute('aria-controls', body.id);
     while (h2.firstChild) btn.appendChild(h2.firstChild);
     var chev = document.createElement('span');
-    chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true'); chev.textContent = '▾';
+    chev.className = 'chev'; chev.setAttribute('aria-hidden', 'true');
     btn.appendChild(chev);
     h2.appendChild(btn);
     btn.addEventListener('click', function () { setOpen(sec, !sec.classList.contains('open')); syncAll(); });
@@ -110,12 +113,6 @@
     allBtn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
   }
   if (toc && secs.length) {
-    toc.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href^="#"]');
-      if (!a) return;
-      var sec = document.getElementById(a.getAttribute('href').slice(1));
-      if (sec) { setOpen(sec, true); syncAll(); }
-    });
     allBtn = document.createElement('button');
     allBtn.type = 'button';
     allBtn.className = 'toc-all';
@@ -127,10 +124,38 @@
     toc.insertBefore(allBtn, toc.firstChild);
     syncAll();
   }
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target && target.tagName === 'SECTION') { setOpen(target, true); syncAll(); target.scrollIntoView(); }
+  // Any in-page link (TOC or body text) and any hash change opens its section
+  function openById(id, scroll) {
+    var sec = document.getElementById(id);
+    if (!sec || secs.indexOf(sec) < 0) return;
+    setOpen(sec, true); syncAll();
+    if (scroll) sec.scrollIntoView();
   }
+  if (secs.length) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) openById(a.getAttribute('href').slice(1), false);
+    });
+    window.addEventListener('hashchange', function () { openById(location.hash.slice(1), true); });
+    if (location.hash) openById(location.hash.slice(1), true);
+  }
+
+  // ----- Tables: text tables stack into cards on phones, the rest scroll sideways -----
+  document.querySelectorAll('.tbl-wrap').forEach(function (wrap) {
+    var t = wrap.querySelector('table');
+    var heads = t ? Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim(); }) : [];
+    if (heads.length >= 3 && !t.querySelector('td.num, [rowspan], [colspan]')) {
+      t.classList.add('stackable');
+      t.querySelectorAll('tbody tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) { td.setAttribute('data-label', heads[i] || ''); });
+      });
+    } else if (heads.length >= 3) {
+      wrap.classList.add('scrolls');
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', '표: ' + heads.join(', '));
+    }
+  });
 
   // ----- Skill level dots -----
   document.querySelectorAll('.dots[data-level]').forEach(function (d) {

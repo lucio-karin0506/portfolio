@@ -2,14 +2,14 @@
    Seyoung Yoon · Data Scientist Portfolio
    ============================================================ */
 :root {
-  --blue: #006fff;
+  --blue: #0068f0;
   --blue-soft: #bfd7ff;
   --blue-tint: #eef4ff;
   --blue-ink: #0050b8;
   --blue-dark: #0059cc;
   --ink: #0e1726;
   --ink-2: #3a4556;
-  --muted: #6b7686;
+  --muted: #5f6a7a;
   --line: #e4e8ef;
   --bg: #ffffff;
   --bg-2: #f6f8fb;
@@ -117,6 +117,7 @@ section.alt { background: var(--bg-2); }
 
 /* ---------- Skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill-more { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
 .skill-group h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 14px; }
 .skill { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
 .skill .name { font-weight: 600; font-size: 15px; }
@@ -148,7 +149,9 @@ section.alt { background: var(--bg-2); }
 footer { background: var(--ink); color: #c9d2e0; padding: 64px 0 40px; }
 footer h2 { color: #fff; margin: 0 0 8px; font-size: 32px; }
 footer a { color: #fff; }
-footer .fine { margin-top: 40px; font-size: 13px; color: #7d8899; }
+footer .fine { margin-top: 40px; font-size: 13px; color: #97a3b5; }
+footer .eyebrow { color: #7cb7ff; }
+footer .links-list .k { color: #a9b4c4; }
 
 /* ============================================================
    Project detail pages
@@ -234,6 +237,8 @@ figure { margin: 0; }
 figure img { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.gallery.wide-first { grid-template-columns: 2fr 1fr; }
+.two > *, .gallery > * { min-width: 0; }
 
 /* Charts (rendered by main.js) */
 .chart { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 16px; }
@@ -274,8 +279,10 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: 
 }
 .sec-toggle:hover { color: var(--blue); }
 .sec-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
-.sec-toggle .chev { margin-left: auto; font-size: 18px; color: var(--muted); transition: transform .2s; align-self: center; }
-section.open .sec-toggle .chev { transform: rotate(180deg); color: var(--blue); }
+.sec-toggle .chev { margin-left: auto; flex: none; align-self: center; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.4; white-space: nowrap; }
+.sec-toggle .chev::after { content: "펼치기 ▾"; }
+section.open .sec-toggle .chev::after { content: "접기 ▴"; }
+.sec-toggle:hover .chev, section.open .sec-toggle .chev { border-color: var(--blue); color: var(--blue); }
 .sec-body { display: none; padding-top: 6px; }
 section.open > .sec-body { display: block; }
 .toc-all { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
@@ -290,10 +297,10 @@ section.open > .sec-body { display: block; }
 .pager small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .pager .next { text-align: right; }
 
-/* Reveal animation */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+/* Reveal animation (.js is set by main.js, so content stays visible without scripts) */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
@@ -311,7 +318,7 @@ section.open > .sec-body { display: block; }
   .hero { padding: 64px 0 56px; }
   .hero .container { grid-template-columns: 1fr; }
   .hero-photo { width: 140px; height: 140px; order: -1; }
-  .about, .info-grid, .proj-grid, .two, .gallery, .pager { grid-template-columns: 1fr; }
+  .about, .info-grid, .proj-grid, .two, .gallery, .gallery.wide-first, .pager { grid-template-columns: 1fr; }
   .about-photo { max-width: 320px; }
   .skills, .three, .flow { grid-template-columns: 1fr; }
   .tl li { grid-template-columns: 1fr; gap: 2px; }
@@ -323,7 +330,7 @@ section.open > .sec-body { display: block; }
 
 @media print {
   .nav, .toc, .pager, .btn-row { display: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
   section { padding: 28px 0; }
 }
 
@@ -339,7 +346,7 @@ section.open > .sec-body { display: block; }
 /* ---------- Projects dropdown ---------- */
 .nav-links li.has-sub { position: relative; }
 .nav-links li.has-sub > a::after { content: "▾"; font-size: 10px; margin-left: 4px; opacity: .6; }
-.subnav { --blue: #006fff; --blue-tint: #eef4ff; --blue-ink: #0050b8; display: none; position: absolute; top: 100%; right: -72px; padding-top: 14px; z-index: 60; }
+.subnav { --blue: #0068f0; --blue-tint: #eef4ff; --blue-ink: #0050b8; display: none; position: absolute; top: 100%; right: -72px; padding-top: 14px; z-index: 60; }
 .nav-links li.has-sub:hover > .subnav, .nav-links li.has-sub:focus-within > .subnav { display: block; }
 .subnav-inner { min-width: 290px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(15, 23, 42, .12); padding: 14px 8px 10px; display: grid; gap: 10px; }
 .subnav-group { display: grid; }
@@ -349,7 +356,7 @@ section.open > .sec-body { display: block; }
 .nav-links .subnav a.subnav-item { padding: 8px 12px; font-size: 14px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 9px; }
 .nav-links .subnav a.subnav-item::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
 .nav-links .subnav a.subnav-item:hover { background: var(--blue-tint); color: var(--blue-ink); }
-.nav-links .subnav a.subnav-head:hover { color: #006fff; }
+.nav-links .subnav a.subnav-head:hover { color: #0068f0; }
 .nav-links .subnav a.subnav-item.current { color: var(--blue-ink); font-weight: 700; }
 @media (max-width: 760px) {
   .subnav { display: block; position: static; padding: 0 0 6px 12px; }
@@ -396,4 +403,64 @@ section.open > .sec-body { display: block; }
 @media (max-width: 760px) {
   .hc-row { grid-template-columns: 1fr; }
   .hc-arrow { transform: rotate(90deg); padding: 4px 0; }
+}
+
+/* ---------- Tables on phones (classes set by main.js) ---------- */
+@media screen and (max-width: 760px) {
+  .tbl.stackable, .tbl.stackable tbody, .tbl.stackable tr, .tbl.stackable td { display: block; width: 100%; }
+  .tbl.stackable thead { display: none; }
+  .tbl.stackable tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .tbl.stackable tr:last-child { border-bottom: 0; }
+  .tbl.stackable td { padding: 0 0 8px; border: 0; background: none; }
+  .tbl.stackable td:last-child { padding-bottom: 0; }
+  .tbl.stackable td:first-child { white-space: normal; font-size: 16px; }
+  .tbl.stackable td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tbl-wrap.scrolls { box-shadow: inset -14px 0 12px -12px rgba(14, 23, 38, .28); }
+  .tbl-wrap.scrolls:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
+
+/* ---------- Print / PDF (kept last so it wins over the rules above) ---------- */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { font-size: 13px; line-height: 1.55; }
+  .chart *, .dots i, .tag, .hc-c, .hc-h, .kpi, .feat, .step small { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .container { padding: 0; }
+  .hero, .p-hero { padding: 0 0 18px; background: none; }
+  .hero .container { grid-template-columns: 1fr auto; }
+  .hero-photo { order: 0; width: 120px; height: 120px; }
+  .hero h1 { font-size: 34px; }
+  .hero .lead { font-size: 14px; margin: 0; }
+  section, .p-body section:has(.sec-toggle), .p-body section.open:has(.sec-toggle) { padding: 14px 0; }
+  .section-head { margin-bottom: 14px; }
+  .section-head h2 { font-size: 22px; }
+  .sec-toggle { font-size: 19px; padding: 6px 0; }
+  .back, .proj .more, .chips { display: none; }
+  .about { grid-template-columns: 170px 1fr; gap: 24px; }
+  .info-grid, .proj-grid, .two, .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .skills, .three { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .p-meta { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .card, .proj, .kpi, .feat, .step { padding: 12px; }
+  .tl li { grid-template-columns: 118px 1fr; gap: 8px; }
+  .skill { padding: 2px 0; }
+  .kpi .v { font-size: 24px; }
+  .tbl { font-size: 12px; }
+  .tbl th, .tbl td { padding: 6px 8px; }
+  .arch { min-width: 0; }
+  .arch-wrap, .tbl-wrap { overflow: visible; }
+  footer { background: none; color: var(--ink); padding: 14px 0; }
+  footer h2, footer .fine { display: none; }
+  footer a, footer .eyebrow, footer .links-list .k { color: var(--ink); }
+  pre.code { background: none; border: 1px solid var(--line); white-space: pre-wrap; }
+  pre.code, pre.code .k, pre.code .s { color: var(--ink); }
+  .p-body .btn-row { display: flex !important; }
+  section.alt { background: none; }
+  .gallery.wide-first { grid-template-columns: 2fr 1fr; }
+  .card, .proj, .step, .kpi, .chart, .feat, .hc-row, figure, tr { break-inside: avoid; }
+  h2, h3, .section-head, .section-head .eyebrow { break-after: avoid; }
+  .flow { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .flow.arrows .step::after { display: none; }
+  .hc-row { grid-template-columns: 1fr 24px 1fr; }
+  .hc-arrow { transform: none; padding: 0; }
+  .stack { gap: 0; }
+  .stack div { grid-template-columns: 130px 1fr; gap: 8px; padding: 5px 0; }
 }
