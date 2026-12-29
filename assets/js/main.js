@@ -7,12 +7,18 @@
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
   if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
+    var setMenu = function (open) {
+      links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    toggle.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+    links.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('click', function (e) {
+      if (links.classList.contains('open') && !links.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
     });
-    links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
   }
 
@@ -21,13 +27,16 @@
   if (navAnchors.length && 'IntersectionObserver' in window) {
     var map = {};
     navAnchors.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var current = null, last = navAnchors[navAnchors.length - 1];
+    var mark = function () {
+      // The last section is too short to reach mid-screen, so the page bottom counts as it
+      var bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      navAnchors.forEach(function (a) { a.classList.toggle('active', a === (bottom ? last : current)); });
+    };
+    window.addEventListener('scroll', mark, { passive: true });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && map[en.target.id]) {
-          navAnchors.forEach(function (a) { a.classList.remove('active'); });
-          map[en.target.id].classList.add('active');
-        }
-      });
+      entries.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) current = map[en.target.id]; });
+      mark();
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
@@ -64,6 +73,15 @@
     sub.className = 'subnav';
     sub.innerHTML = '<div class="subnav-inner">' + html + '</div>';
     li.appendChild(sub);
+    // Escape closes the desktop dropdown until the pointer or focus leaves it
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && (li.matches(':hover') || li.contains(document.activeElement))) {
+        if (sub.contains(document.activeElement) && window.innerWidth > 760) projLink.focus();
+        li.classList.add('sub-closed');
+      }
+    });
+    li.addEventListener('mouseleave', function () { li.classList.remove('sub-closed'); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove('sub-closed'); });
   }
 
   // ----- Reveal on scroll -----
@@ -83,6 +101,8 @@
     sec.classList.toggle('open', open);
     var btn = sec.querySelector('.sec-toggle');
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var body = sec.querySelector('.sec-body');
+    if (body) { if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', 'until-found'); }
   }
   secs.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
@@ -102,6 +122,12 @@
     btn.appendChild(chev);
     h2.appendChild(btn);
     btn.addEventListener('click', function () { setOpen(sec, !sec.classList.contains('open')); syncAll(); });
+    var end = document.createElement('button');
+    end.type = 'button'; end.className = 'sec-end'; end.textContent = '접기 ▴';
+    end.setAttribute('aria-label', btn.textContent.trim() + ' 접기');
+    end.addEventListener('click', function () { setOpen(sec, false); syncAll(); sec.scrollIntoView(); btn.focus({ preventScroll: true }); });
+    body.appendChild(end);
+    body.addEventListener('beforematch', function () { setOpen(sec, true); syncAll(); }); // find-in-page hit
     setOpen(sec, false);
   });
   // TOC links open their section; add an expand/collapse-all control
@@ -144,17 +170,45 @@
   document.querySelectorAll('.tbl-wrap').forEach(function (wrap) {
     var t = wrap.querySelector('table');
     var heads = t ? Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim(); }) : [];
-    if (heads.length >= 3 && !t.querySelector('td.num, [rowspan], [colspan]')) {
+    if (heads.length >= 3 && (t.hasAttribute('data-stack') || !t.querySelector('td.num, [rowspan], [colspan]'))) {
       t.classList.add('stackable');
       t.querySelectorAll('tbody tr').forEach(function (tr) {
         Array.prototype.forEach.call(tr.children, function (td, i) { td.setAttribute('data-label', heads[i] || ''); });
       });
-    } else if (heads.length >= 3) {
-      wrap.classList.add('scrolls');
-      wrap.tabIndex = 0;
-      wrap.setAttribute('role', 'region');
-      wrap.setAttribute('aria-label', '표: ' + heads.join(', '));
     }
+  });
+
+  // ----- Wide tables and diagrams: show a hint and edge shadow only while they overflow -----
+  document.querySelectorAll('.tbl-wrap, .arch-wrap').forEach(function (wrap) {
+    if (!('ResizeObserver' in window)) return;
+    var t = wrap.querySelector('table'), pic = wrap.querySelector('svg');
+    var name = t ? '표: ' + Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim(); }).join(', ')
+      : ((pic && pic.getAttribute('aria-label')) || '그림').split(':')[0];
+    var sw = document.createElement('div');
+    sw.className = 'sw';
+    if (wrap.style.marginTop) { sw.style.marginTop = wrap.style.marginTop; wrap.style.marginTop = '0'; }
+    wrap.parentNode.insertBefore(sw, wrap);
+    var hint = document.createElement('p');
+    hint.className = 'sw-hint'; hint.textContent = '옆으로 밀어서 보기 →';
+    sw.appendChild(hint); sw.appendChild(wrap);
+    var check = function () {
+      var over = wrap.scrollWidth > wrap.clientWidth + 1;
+      sw.classList.toggle('over', over);
+      sw.classList.toggle('end', wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2);
+      sw.style.setProperty('--sw-h', (wrap.offsetHeight - 2) + 'px');
+      if (over) { wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', name); }
+      else { wrap.removeAttribute('tabindex'); wrap.removeAttribute('role'); wrap.removeAttribute('aria-label'); }
+    };
+    new ResizeObserver(check).observe(wrap);
+    wrap.addEventListener('scroll', check, { passive: true });
+  });
+
+  // ----- App screenshots open full size -----
+  document.querySelectorAll('.theme-datastudio figure img').forEach(function (img) {
+    var a = document.createElement('a');
+    a.className = 'zoom'; a.href = img.getAttribute('src'); a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', img.alt + ' (새 탭에서 크게 보기)');
+    img.parentNode.insertBefore(a, img); a.appendChild(img);
   });
 
   // ----- Skill level dots -----

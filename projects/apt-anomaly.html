@@ -16,14 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261227a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261229a">
 </head>
 <body class="theme-anomaly">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav class="nav" aria-label="주요 메뉴">
   <div class="container">
     <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
-    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
-    <ul class="nav-links">
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="../index.html#about">About</a></li>
       <li><a href="../index.html#career">Career</a></li>
       <li><a href="../index.html#skills">Skills</a></li>
@@ -49,7 +50,7 @@
   </div>
 </header>
 
-<main class="p-body">
+<main class="p-body" id="main" tabindex="-1">
 <div class="container">
 
 <section id="intro">
@@ -158,7 +159,7 @@
     <div class="step"><div class="t">③ 구 × 일 집계</div><div class="d">거래 한 건 단위 → 하루 단위<br>25개 구 × 1,157일 = <b>28,925행</b></div></div>
     <div class="step"><div class="t">④ 학습 · 평가용 분할</div><div class="d">시간 순서대로 학습 / 검증 / 평가<br>변수 <b>48개</b></div></div>
   </div>
-  <div class="tbl-wrap" style="margin-top:20px"><table class="tbl">
+  <div class="tbl-wrap" style="margin-top:20px"><table class="tbl" data-stack>
     <thead><tr><th>구분</th><th>기간</th><th class="num">행 수</th><th>용도</th></tr></thead>
     <tbody>
       <tr><td>학습 (Train)</td><td>2021.11 ~ 2024.01</td><td class="num">20,550</td><td>평소 거래 흐름 학습 <small>(의심일을 뺀 19,371행 사용)</small></td></tr>
@@ -251,7 +252,7 @@
   <p class="note">k · window: 기준선 설정값 (k = 기준선의 여유 폭, window = 분포 변화를 다시 확인하는 기간) | 개선율: 처음 설정 대비 F1의 상대 개선</p>
 
   <h3>2) 모델이 찾아낸 날은 실제로 이상 신호가 강했나</h3>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap"><table class="tbl" data-stack>
     <thead><tr><th>지표 (평균)</th><th class="num">정상으로 본 날</th><th class="num">이상으로 탐지한 날</th><th>차이</th></tr></thead>
     <tbody>
       <tr class="hl"><td>이상 점수 (Anomaly Score)</td><td class="num">0.64</td><td class="num">2.00</td><td><strong>약 3.1배</strong></td></tr>
@@ -310,8 +311,9 @@
     <a href="realestate-news.html"><small>← 이전</small>부동산 뉴스 토픽·감성 트렌드 분석</a>
     <a class="next" href="../index.html#contact"><small>마지막 →</small>Contact</a>
   </nav>
+  <p class="sign"><b>윤세영</b> · <a href="mailto:syy258577@gmail.com">syy258577@gmail.com</a> · <a href="../index.html">lucio-karin0506.github.io/portfolio</a></p>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261227a"></script>
+<script src="../assets/js/main.js?v=20261229a"></script>
 </body>
 </html>

@@ -16,14 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23006fff'/><text x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'>SY</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261227a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261229a">
 </head>
 <body class="theme-news">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav class="nav" aria-label="주요 메뉴">
   <div class="container">
     <a class="brand" href="../index.html">SEYOUNG <span>YOON</span></a>
-    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
-    <ul class="nav-links">
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="../index.html#about">About</a></li>
       <li><a href="../index.html#career">Career</a></li>
       <li><a href="../index.html#skills">Skills</a></li>
@@ -49,7 +50,7 @@
   </div>
 </header>
 
-<main class="p-body">
+<main class="p-body" id="main" tabindex="-1">
 <div class="container">
 
 <section id="intro">
@@ -200,10 +201,10 @@
       <script type="application/json">{"labels":["상권 개발 · 정비","주민 · 교육 지원","시설 설치 · 안전","어린이 · 공원","서비스 · 센터","부동산 정책 · 거래"],"series":[{"name":"기사 수","color":"var(--blue-soft)","values":[10693,2111,1772,1197,690,612]}],"fmt":"int"}</script>
     </div>
     <div class="chart" data-type="stack" data-title="주제별 평균 감성 비율">
-      <script type="application/json">{"labels":["상권 개발 · 정비","주민 · 교육 지원","시설 설치 · 안전","어린이 · 공원","서비스 · 센터","부동산 정책 · 거래"],"series":[{"name":"긍정","color":"var(--blue)","values":[0.452,0.606,0.473,0.714,0.451,0.282]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.327,0.261,0.322,0.202,0.385,0.321]},{"name":"부정","color":"#e5484d","values":[0.221,0.133,0.205,0.084,0.164,0.397]}],"fmt":"pct"}</script>
+      <script type="application/json">{"labels":["상권 개발 · 정비","주민 · 교육 지원","시설 설치 · 안전","어린이 · 공원","서비스 · 센터","부동산 정책 · 거래"],"series":[{"name":"긍정","color":"var(--blue)","values":[0.452,0.606,0.473,0.714,0.451,0.282]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.327,0.261,0.322,0.202,0.385,0.321]},{"name":"부정","color":"#c9353a","values":[0.221,0.133,0.205,0.084,0.164,0.397]}],"fmt":"pct"}</script>
     </div>
     <div class="chart" data-type="stack" data-title="권역별 평균 감성 비율">
-      <script type="application/json">{"labels":["도심권","동남권","동북권","서남권","서북권"],"series":[{"name":"긍정","color":"var(--blue)","values":[0.453,0.399,0.534,0.541,0.51]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.33,0.32,0.3,0.299,0.322]},{"name":"부정","color":"#e5484d","values":[0.218,0.28,0.166,0.16,0.168]}],"fmt":"pct"}</script>
+      <script type="application/json">{"labels":["도심권","동남권","동북권","서남권","서북권"],"series":[{"name":"긍정","color":"var(--blue)","values":[0.453,0.399,0.534,0.541,0.51]},{"name":"중립","color":"#d9d9d9","light":true,"values":[0.33,0.32,0.3,0.299,0.322]},{"name":"부정","color":"#c9353a","values":[0.218,0.28,0.166,0.16,0.168]}],"fmt":"pct"}</script>
     </div>
     <div>
       <ul class="list">
@@ -272,8 +273,9 @@
     <a href="trading-system.html"><small>← 이전</small>금융 거래 전략 시스템</a>
     <a class="next" href="apt-anomaly.html"><small>다음 →</small>서울시 아파트 거래량 이상탐지</a>
   </nav>
+  <p class="sign"><b>윤세영</b> · <a href="mailto:syy258577@gmail.com">syy258577@gmail.com</a> · <a href="../index.html">lucio-karin0506.github.io/portfolio</a></p>
 </div>
 </main>
-<script src="../assets/js/main.js?v=20261227a"></script>
+<script src="../assets/js/main.js?v=20261229a"></script>
 </body>
 </html>

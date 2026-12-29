@@ -31,4 +31,4 @@
 ## Contact
 
 - E-mail: syy258577@gmail.com
-- LinkedIn: http://www.linkedin.com/in/se-young-yoon-1545b0239
+- LinkedIn: https://www.linkedin.com/in/se-young-yoon-1545b0239
